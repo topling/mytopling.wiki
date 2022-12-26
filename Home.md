@@ -18,8 +18,8 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
 ```
 ## 创建编译目录并下载代码
 ``` bash
-BUILD_DIR=/build
-STORAGE_DIR=/storage
+BUILD_DIR=/path/to/build/dir
+STORAGE_DIR=/path/to/storage/dir
 TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
 sudo mkdir $BUILD_DIR && cd $BUILD_DIR
 sudo chown $(whoami) $BUILD_DIR
