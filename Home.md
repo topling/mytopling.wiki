@@ -18,8 +18,8 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
 ```
 ## 创建编译目录并下载代码
 ``` bash
-BUILD_DIR=/build     # 请自行创建目录 /build  ，如需要修改，相关引用请一起修改
-STORAGE_DIR=/storage # 请自行创建目录 /storage，如需要修改，相关引用请一起修改
+BUILD_DIR=/build     # 请自行创建目录 /build 如需修改，相关引用请一起修改
+STORAGE_DIR=/storage # 请自行创建目录 /storage 并挂载共享存储，如需修改，相关引用请一起修改
 TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
 sudo mkdir $BUILD_DIR && cd $BUILD_DIR
 sudo chown $(whoami) $BUILD_DIR
@@ -169,3 +169,20 @@ mysql -S /tmp/mysql.sock
 ```
 
 # 其他信息
+* 关于主从同步
+    * 修改启动脚本中的 GTID mode 相关选项以及 server-id 后, MyTopling 可以直接作为从库，和经典 MySQL 主从同步表现相同
+    * 如果让 MyTopling 作为主库, 标准 MySQL 作为从库，需要删除启动选项中的 `--binlog-ddl-only=ON`。注意：修改此选项会导致 binlog 体积增加，增加后的 binlog 大小将和经典 MySQL 的 binlog 大小相同。
+    * MyTopling **支持 shared-nothing 架构的主从同步**，此时主从同步不需要复制数据，相关配置文档正在编写中。
+* 计算集群的弹性伸缩
+
+dcompact 集群支持计算节点的弹性伸缩和 NAS 的动态挂载，但是需要配置 nginx 转发服务器并修改相关选项，相应文档编写中
+* Grafana 相关指标监控
+
+ToplingDB 社区版为 Rocksdb 提供了 Grafana 监控接口，用户可以 [自行配置监控](https://github.com/topling/rockside/wiki)
+* 引擎 web 监控
+
+按照本文档进行配置，用户可以访问 `http://mysql-instance-1-host:8000` 来查看引擎监控 [相关文档](https://github.com/topling/rockside/wiki/WebView)
+* 首次连接后的操作
+
+MySQL 初始化之后默认只能在本机使用 root 账户连接，用户需要自行创建用户供其他用户连接。相关事项请自行查看 MySQL 官方文档。
+
