@@ -1,1 +1,170 @@
-Welcome to the mytopling wiki!
+本文档旨在帮助用户在完成一个 ToplingDB 开源版的私有化部署。
+
+用户需要自行解决代码库下载的网络问题以及共享存储的部署和挂载的问题。此外，开源版 ToplingDB 和企业版 ToplingDB 虽然具有相同的使用体验，二者有着显著的性能差距。
+
+
+# 编译环境
+本文档的演示环境使用 RedHat 系的 AlmaLinux 8.6 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
+由于 CentOS8 已停止支持，CentOS7 的依赖库过于陈旧。
+建议使用 AlmaLinux 8 或 Rocky Linux 8。未在 RHEL9 系列的机器上测试。
+
+# 在编译机上下载代码并编译
+``` bash
+# 安装依赖
+sudo yum config-manager --set-enabled powertools
+sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
+    libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
+    rpcgen bison libudev-devel
+```
+## 创建编译目录并下载代码
+``` bash
+BUILD_DIR=/build
+STORAGE_DIR=/storage
+TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
+sudo mkdir $BUILD_DIR && cd $BUILD_DIR
+sudo chown $(whoami) $BUILD_DIR
+ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+git clone https://github.com/topling/toplingdb.git
+cd toplingdb
+git submodule update --init --recursive
+# 由于 topling-rocks 里面为闭源 ToplingDB 企业版的代码。普通用户没有访问权限，会输出错误日志，忽略即可
+make -j`nproc` DEBUG_LEVEL=0 shared_lib
+# 编译安装
+sudo make install-shared \
+    PREFIX=$TOPLINGDB_INSTALL_DIR \
+    LIBDIR=$TOPLINGDB_INSTALL_DIR/lib64
+# 复制 dcompact 可执行文件
+mkdir $STORAGE_DIR/dcompact/
+cp /build/toplingdb/build/*/rls/dcompact_worker.exe /$STORAGE_DIR/dcompact/
+```
+
+## 下载 MyTopling 代码
+
+``` bash
+MYTOPLING_INSTALL_DIR=$STORAGE_DIR/mytopling
+cd $BUILD_DIR
+git clone https://github.com/topling/mytopling.git --depth 1
+cd mytopling
+git submodule update --init --recursive
+```
+
+## 编译 MyTopling
+
+``` bash
+export CXX_HOME=/usr
+#生成编译文件
+bash build.sh -DTOPLING_LIB_DIR=$TOPLINGDB_INSTALL_DIR/lib64 \
+                -DCMAKE_INSTALL_PREFIX=$MYTOPLING_INSTALL_DIR
+# 编译代码
+cd build-rls
+export LD_LIBRARY_PATH=`pwd`/lib:`pwd`/lib/plugin:plugin_output_directory
+make -j`nproc`
+sudo make install
+# 复制配置文件
+sudo cp -r $BUILD_DIR/mytopling/mytopling-scripts/ $STORAGE_DIR/
+```
+
+# 在 **数据库服务器** 和 **计算服务器** 部署 MyTopling 与 dcompact
+## 在 dcompact 服务器上启动 dcompact_worker 进程
+
+**注意，本节在计算服务器 (dcompact) 上执行**
+注意，本节前指令在编译机上执行，本节在计算服务器上执行，二者分属不同服务器
+```bash
+# 在计算服务器上运行如下指令
+#安装依赖
+sudo yum config-manager --set-enabled powertools
+sudo yum install liburing gflags libcurl
+# 启动计算进程
+sudo bash /storage/mytopling-scripts/start-dcompact.sh
+```
+
+之后 **记录 dcompact-worker 的 ip 地址** , 下一小节要用
+
+## 在数据库服务器 mytopling-instance-1 上
+**注意，本小节在数据库服务器上执行**
+
+目前假设集群中的每台主机都挂载了共享目录 `$STORAGE_DIR` 并且拥有正确的读写权限
+
+MyTopling 与 ToplingDB 均部署安装在共享盘 `$STORAGE_DIR` 上，因此不需要在集群上的每台机器上分别安装
+
+```bash
+# 以下指令在运行数据库的机器上执行
+# 安装依赖
+sudo yum config-manager --set-enabled powertools
+sudo yum install liburing gflags libcurl
+```
+
+## 创建程序运行用户并部署本地私有文件 (如日志文件目录)
+
+```bash
+STORAGE_DIR=/storage
+INFO_LOG_DIR=/infolog
+TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
+MYTOPLING_INSTALL_DIR=$STORAGE_DIR/mytopling
+# 创建日志目录
+sudo mkdir -p $INFO_LOG_DIR/stdlog
+sudo cp $STORAGE_DIR/mytopling-scripts/{index.html,style.css} $INFO_LOG_DIR/
+# 创建 MySQL 用户
+sudo groupadd -g 27 mysql
+sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
+chown mysql:mysql -R $INFO_LOG_DIR
+```
+
+
+## 运行数据库
+## 初始化 MyTopling
+```bash
+# 部署程序和配置
+export TOPLING_SIDEPLUGIN_CONF=$STORAGE_DIR/mytopling-scripts/side-plugin.json
+# 初始化数据库
+export LD_LIBRARY_PATH=$TOPLINGDB_INSTALL_DIR/lib64/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MYTOPLING_INSTALL_DIR/lib/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MYTOPLING_INSTALL_DIR/lib/mysqlrouter
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MYTOPLING_INSTALL_DIR/lib/mysqlrouter/private
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MYTOPLING_INSTALL_DIR/lib/private/
+
+export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
+mkdir $STORAGE_DIR/{log-bin,wal}
+LD_PRELOAD=librocksdb.so $MYTOPLING_INSTALL_DIR/bin/mysqld \
+    --initialize-insecure \
+    --datadir=$STORAGE_DIR/mytopling-instance-1 \
+    --skip-grant-tables
+chown mysql:mysql -R $STORAGE_DIR/mytopling-instance-1
+chown mysql:mysql -R $STORAGE_DIR/{mytopling-instance-1,log-bin,wal}
+```
+
+## 启动 MyTopling
+ **注意** 先修改 `/storage/mytopling-scripts/mytopling-community.json`
+ 中的 `http_workers` 为你的计算服务器地址，否则不会激活分布式 Compact
+
+ 在 `/storage/mytopling-scripts/mytopling-community.json:` 中
+
+ 将 `http://10.0.0.1:8000` 修改为你的计算服务器的地址
+ ```json
+"http_workers": [
+    "// 这里修改为 dcompact-worker 服务器的地址",
+    "http://10.0.0.1:8000"
+],
+ ```
+上面修改完之后, 启动 MyTopling:
+```bash
+# 使用 root 用户启动脚本并自动切换到 mysql 启动 MyTopling 进程
+sudo bash /storage/mytopling-scripts/start-mysqld.sh
+
+```
+
+或者不想使用 root 执行脚本, 需要显式指定 mysql 用户
+
+```bash
+sudo ulimit -n 100000
+chmod +x /storage/mytopling-scripts/start-mysqld.sh
+su mysql -s /storage/mytopling-scripts/start-mysqld.sh
+```
+
+### 连接 mysql
+```bash
+# 连接 mysql
+mysql -S /tmp/mysql.sock
+```
+
+# 其他信息
