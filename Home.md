@@ -64,7 +64,8 @@ sudo make install
 sudo cp -r $BUILD_DIR/mytopling/mytopling-scripts/ $STORAGE_DIR/
 ```
 
-# 在 **数据库服务器** 和 **计算服务器** 部署 MyTopling 与 dcompact
+# 部署与运行
+
 ## 在 dcompact 服务器上启动 dcompact_worker 进程
 
 **注意，本节在计算服务器 (dcompact) 上执行**
@@ -85,7 +86,7 @@ sudo bash /storage/mytopling-scripts/start-dcompact.sh
 
 目前假设集群中的每台主机都挂载了共享目录 `$STORAGE_DIR` 并且拥有正确的读写权限
 
-MyTopling 与 ToplingDB 均部署安装在共享盘 `$STORAGE_DIR` 上，因此不需要在集群上的每台机器上分别安装
+MyTopling 与 ToplingDB 均部署安装在共享盘（一般是 NFS）`$STORAGE_DIR` 上，因此不需要在集群上的每台机器上分别安装
 
 ```bash
 # 以下指令在运行数据库的机器上执行
