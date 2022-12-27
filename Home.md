@@ -35,7 +35,7 @@ sudo make install-shared \
     LIBDIR=$TOPLINGDB_INSTALL_DIR/lib64
 # 复制 dcompact 可执行文件
 mkdir $STORAGE_DIR/dcompact/
-cp /build/toplingdb/build/*/rls/dcompact_worker.exe /$STORAGE_DIR/dcompact/
+cp /build/toplingdb/build/*/rls/dcompact_worker.exe $STORAGE_DIR/dcompact/
 ```
 
 ## 下载 MyTopling 代码
