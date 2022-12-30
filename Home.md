@@ -24,6 +24,7 @@ TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
 sudo mkdir $BUILD_DIR && cd $BUILD_DIR
 sudo chown $(whoami) $BUILD_DIR
 ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+cd $BUILD_DIR
 git clone https://github.com/topling/toplingdb.git
 cd toplingdb
 git submodule update --init --recursive
@@ -35,7 +36,7 @@ sudo make install-shared \
     LIBDIR=$TOPLINGDB_INSTALL_DIR/lib64
 # 复制 dcompact 可执行文件
 mkdir $STORAGE_DIR/dcompact/
-cp /build/toplingdb/build/*/rls/dcompact_worker.exe $STORAGE_DIR/dcompact/
+cp $BUILD_DIR/toplingdb/build/*/rls/dcompact_worker.exe $STORAGE_DIR/dcompact/
 ```
 
 ## 下载 MyTopling 代码
