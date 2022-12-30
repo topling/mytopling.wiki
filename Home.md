@@ -13,6 +13,8 @@
 首先，三台主机均挂载 NAS 到 /storage 上作为共享目录。
 
 # 在编译机上下载代码并编译
+编译主机建议使用 32 核心及以上的配置。此配置下，编译安装时间约 20 分钟。
+
 ``` bash
 # 安装依赖
 sudo yum config-manager --set-enabled powertools
