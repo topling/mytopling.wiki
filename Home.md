@@ -69,6 +69,7 @@ sudo cp -r $BUILD_DIR/mytopling/mytopling-scripts/ $STORAGE_DIR/
 ## 在 dcompact 服务器上启动 dcompact_worker 进程
 
 **注意，本节在计算服务器 (dcompact) 上执行**
+
 注意，本节前指令在编译机上执行，本节在计算服务器上执行，二者分属不同服务器
 ```bash
 # 在计算服务器上运行如下指令
