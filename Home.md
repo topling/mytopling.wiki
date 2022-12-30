@@ -8,6 +8,10 @@
 由于 CentOS8 已停止支持，CentOS7 的依赖库过于陈旧。
 建议使用 AlmaLinux 8 或 Rocky Linux 8。未在 RHEL9 系列的机器上测试。
 
+
+
+首先，三台主机均挂载 NAS 到 /storage 上作为共享目录。
+
 # 在编译机上下载代码并编译
 ``` bash
 # 安装依赖
@@ -17,6 +21,12 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     rpcgen bison libudev-devel
 ```
 ## 创建编译目录并下载代码
+
+** 本文中的任何变量不要在完全理解之前自行修改，否则不保证正确运行 **
+
+请勿随意修改 `BUILD_DIR` 和 `STORAGE_DIR` 的值，否则可能造成不可预料的后果。
+请勿执行本文中提到的操作之外的任何操作，程序很可能无法正确运行。
+
 ``` bash
 BUILD_DIR=/build     # 请自行创建目录 /build 如需修改，相关引用请一起修改
 STORAGE_DIR=/storage # 请自行创建目录 /storage 并挂载共享存储，如需修改，相关引用请一起修改
