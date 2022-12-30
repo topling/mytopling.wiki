@@ -129,7 +129,7 @@ chown mysql:mysql -R $INFO_LOG_DIR
 ## 初始化 MyTopling
 ```bash
 # 部署程序和配置
-export TOPLING_SIDEPLUGIN_CONF=$STORAGE_DIR/mytopling-scripts/side-plugin.json
+export TOPLING_SIDEPLUGIN_CONF=$STORAGE_DIR/mytopling-scripts/mytopling-community.json
 # 初始化数据库
 export LD_LIBRARY_PATH=$TOPLINGDB_INSTALL_DIR/lib64/
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MYTOPLING_INSTALL_DIR/lib/
