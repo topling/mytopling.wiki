@@ -22,7 +22,8 @@ SidePluginRepo_DebugLevel|int|0|仅为调试用
 ## MyTopling 禁用的 MyRocks 特性
 1. 用户通过 COMMENT 指定的自定义 CF 会被忽略，但是不影响 SQL 语句的语义
    * [Column Families on Partitioned Tables](https://github.com/facebook/mysql-5.6/wiki/Column-Families-on-Partitioned-Tables)
-   * [Reverse Column Families (for descending scans)](https://github.com/facebook/mysql-5.6/wiki/Schema-Design#reverse-column-families-for-descending-scans), ToplingZipTable 的 Iterator 反向遍历足够快，从而不需要这个功能
+   * [Reverse Column Families (for descending scans)](https://github.com/facebook/mysql-5.6/wiki/Schema-Design#reverse-column-families-for-descending-scans)
+      * ToplingZipTable 的 Iterator 反向遍历足够快，从而不需要这个功能
       * 需要注意的是，SQL 查询中如果对查询结果有顺序要求，需要明确指定 ASC 或 DESC
 1. rocksdb_use_default_sk_cf, 该选项表示让 secondary index 使用一个单独的 CF
 1. rocksdb_enable_tmp_table, 该选项表示让临时表也使用 rocksdb 引擎
