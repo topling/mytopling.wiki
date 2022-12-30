@@ -29,8 +29,8 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
 请勿执行本文中提到的操作之外的任何操作，程序很可能无法正确运行。
 
 ``` bash
-BUILD_DIR=/build     # 请自行创建目录 /build 如需修改，相关引用请一起修改
-STORAGE_DIR=/storage # 请自行创建目录 /storage 并挂载共享存储，如需修改，相关引用请一起修改
+BUILD_DIR=/build     # 目录 /build 如需修改，相关引用请一起修改。修改 /build 很可能产生不可预料的后果
+STORAGE_DIR=/storage # 请自行创建目录 /storage 并挂载共享存储，如需修改，相关引用请一起修改。修改 /storage 位置很可能产生不可预料的后果
 TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
 sudo mkdir $BUILD_DIR && cd $BUILD_DIR
 sudo chown $(whoami) $BUILD_DIR
