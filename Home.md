@@ -104,17 +104,14 @@ chown mysql:mysql -R /mnt/mynfs/infolog
 
 ## 3.2.2 初始化 MyTopling 数据库
 ```bash
-# 部署程序和配置
-export TOPLING_SIDEPLUGIN_CONF=$STORAGE_DIR/mytopling-scripts/mytopling-community.json
-# 初始化数据库
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/mysqlrouter
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/mysqlrouter/private
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/private/
-
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/private
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
+export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
 mkdir /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-LD_PRELOAD=librocksdb.so /mnt/mynfs/opt/bin/mysqld \
+/mnt/mynfs/opt/bin/mysqld \
     --initialize-insecure \
     --datadir=/mnt/mynfs/datadir/mytopling-instance-1 \
     --skip-grant-tables
