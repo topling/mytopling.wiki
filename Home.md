@@ -155,11 +155,11 @@ mysql -S /tmp/mysql.sock
 
 ## 4.2 计算集群的弹性伸缩
 dcompact 集群支持计算节点的弹性伸缩和 NAS 的动态挂载，但是需要配置 nginx 转发服务器并修改相关选项，相应文档编写中
-* Grafana 相关指标监控
-  * ToplingDB 社区版为 Rocksdb 提供了 Grafana 监控接口，用户可以 [自行配置监控](https://github.com/topling/rockside/wiki)
+* Prometheus + Grafana 相关指标监控
+  * MyTopling 提供了 ToplingDB 引擎级的 Prometheus 监控接口，用户可以 [自行配置监控](https://github.com/topling/rockside/wiki)
+  * MySQL 层面的其它监控，把 MyTopling 按照 MySQL 来配置即可
 * 引擎 web 监控
   * 按照本文档进行配置，用户可以访问 `http://mysql-instance-1-host:8000` 来查看引擎监控 [相关文档](https://github.com/topling/rockside/wiki/WebView)
   * [Web 界面的操作指引](https://topling.cn/todis-monitor)
 * 首次连接后的操作
   * MySQL 初始化之后默认只能在本机使用 root 账户连接，用户需要自行创建用户供其他用户连接。相关事项请自行查看 MySQL 官方文档。
-
