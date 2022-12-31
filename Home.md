@@ -1,6 +1,6 @@
 本文档旨在帮助用户在完成一个 ToplingDB 开源版的私有化部署。
 
-用户需要自行解决代码库下载的网络问题以及共享存储的部署和挂载的问题。此外，开源版 ToplingDB 和企业版 ToplingDB 虽然具有相同的使用体验，二者有着显著的性能差距。
+用户需要自行解决代码库下载的网络问题以及共享存储的部署和挂载的问题。此外，开源版 ToplingDB 和企业版 ToplingDB 虽然具有相同的使用流程，但二者有着显著的性能差距。
 
 
 # 编译环境
@@ -8,9 +8,14 @@
 由于 CentOS8 已停止支持，CentOS7 的依赖库过于陈旧。
 建议使用 AlmaLinux 8 或 Rocky Linux 8。未在 RHEL9 系列的机器上测试。
 
+首先，三台主机均挂载 NFS 到 /mnt/mynfs 上作为共享目录，将程序也安装到 NFS 中可以极大地简化部署与安装流程，建议目录结构：
+目录 | 说明
+-------------------|----
+/mnt/mynfs/opt     | 脚本，程序与动态库安装目录
+/mnt/mynfs/datadir | MyTopling 数据目录
+/mnt/mynfs/infolog | MyTopling infolog 目录
 
-
-首先，三台主机均挂载 NAS 到 /storage 上作为共享目录。
+本文档假定您按照以上的建议目录结构进行安装部署。
 
 # 在编译机上下载代码并编译
 编译主机建议使用 32 核心及以上的配置。此配置下，编译安装时间约 20 分钟。
@@ -22,63 +27,41 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
     rpcgen bison libudev-devel
 ```
-## 创建编译目录并下载代码
 
-**本文中的任何变量不要在完全理解之前自行修改，否则不保证正确运行**
+现在开始编译与安装，请在相同的目录下（例如您的 HOME 目录）编译安装 ToplingDB 与 MyTopling：
 
-请勿随意修改 `BUILD_DIR` 和 `STORAGE_DIR` 的值，否则可能造成不可预料的后果。
-
-请勿执行本文中提到的操作之外的任何操作，程序很可能无法正确运行。
+## 编译与安装 ToplingDB
+ToplingDB 进行了良好的模块化，各个插件模块分别位于 github 的不同仓库中，在 ToplingDB 的编译过程中，Makefile 会自动从 github 上 clone 各个插件模块，其中的插件模块 topling-rocks 是 github 私有仓库（ToplingDB 企业版插件模块），普通用户没有访问权限，会输出报错信息，社区版用户忽略该报错信息即可。
 
 ``` bash
-BUILD_DIR=/build     # 目录 /build 如需修改，相关引用请一起修改。修改 /build 很可能产生不可预料的后果
-STORAGE_DIR=/storage # 请自行创建目录 /storage 并挂载共享存储，如需修改，相关引用请一起修改。修改 /storage 位置很可能产生不可预料的后果
-TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
-sudo mkdir $BUILD_DIR && cd $BUILD_DIR
-sudo chown $(whoami) $BUILD_DIR
-ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
-cd $BUILD_DIR
 git clone https://github.com/topling/toplingdb.git
 cd toplingdb
 git submodule update --init --recursive
-# 由于 topling-rocks 里面为闭源 ToplingDB 企业版的代码。普通用户没有访问权限，会输出错误日志，忽略即可
 make -j`nproc` DEBUG_LEVEL=0 shared_lib
-# 编译安装
-sudo make install-shared \
-    PREFIX=$TOPLINGDB_INSTALL_DIR \
-    LIBDIR=$TOPLINGDB_INSTALL_DIR/lib64
-# 复制 dcompact 可执行文件
-mkdir $STORAGE_DIR/dcompact/
-cp $BUILD_DIR/toplingdb/build/*/rls/dcompact_worker.exe $STORAGE_DIR/dcompact/
+sudo make install-shared PREFIX=/mnt/mynfs/opt
 ```
 
-## 下载 MyTopling 代码
+## 编译与安装 MyTopling
 
 ``` bash
-MYTOPLING_INSTALL_DIR=$STORAGE_DIR/mytopling
-cd $BUILD_DIR
 git clone https://github.com/topling/mytopling.git --depth 1
 cd mytopling
 git submodule update --init --recursive
-```
-
-## 编译 MyTopling
-
-``` bash
-export CXX_HOME=/usr
-#生成编译文件
-bash build.sh -DTOPLING_LIB_DIR=$TOPLINGDB_INSTALL_DIR/lib64 \
-                -DCMAKE_INSTALL_PREFIX=$MYTOPLING_INSTALL_DIR
+# build.sh 会调用 cmake 生成编译文件到 build-rls 目录（Release 版）
+bash build.sh -DTOPLING_LIB_DIR=/mnt/mynfs/opt/lib \
+              -DCMAKE_INSTALL_PREFIX=/mnt/mynfs/opt
 # 编译代码
 cd build-rls
 export LD_LIBRARY_PATH=`pwd`/lib:`pwd`/lib/plugin:plugin_output_directory
 make -j`nproc`
 sudo make install
-# 复制配置文件
-sudo cp -r $BUILD_DIR/mytopling/mytopling-scripts/ $STORAGE_DIR/
+# 复制配置文件（现在您位于 build-rls 目录）
+sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 ```
 
 # 部署与运行
+
+在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享盘 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
 
 ## 在 dcompact 服务器上启动 dcompact_worker 进程
 
@@ -91,7 +74,7 @@ sudo cp -r $BUILD_DIR/mytopling/mytopling-scripts/ $STORAGE_DIR/
 sudo yum config-manager --set-enabled powertools
 sudo yum install liburing gflags libcurl
 # 启动计算进程
-sudo bash /storage/mytopling-scripts/start-dcompact.sh
+sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
 ```
 
 之后 **记录 dcompact-worker 的 ip 地址** , 下一小节要用
@@ -99,9 +82,7 @@ sudo bash /storage/mytopling-scripts/start-dcompact.sh
 ## 在数据库服务器 mytopling-instance-1 上
 **注意，本小节在数据库服务器上执行**
 
-目前假设集群中的每台主机都挂载了共享目录 `$STORAGE_DIR` 并且拥有正确的读写权限
-
-MyTopling 与 ToplingDB 均部署安装在共享盘（一般是 NFS）`$STORAGE_DIR` 上，因此不需要在集群上的每台机器上分别安装
+目前假设集群中的每台主机都挂载了共享目录 `/mnt/mynfs` 并且拥有正确的读写权限
 
 ```bash
 # 以下指令在运行数据库的机器上执行
@@ -118,8 +99,8 @@ INFO_LOG_DIR=/infolog
 TOPLINGDB_INSTALL_DIR=$STORAGE_DIR/toplingdb
 MYTOPLING_INSTALL_DIR=$STORAGE_DIR/mytopling
 # 创建日志目录
-sudo mkdir -p $INFO_LOG_DIR/stdlog
-sudo cp $STORAGE_DIR/mytopling-scripts/{index.html,style.css} $INFO_LOG_DIR/
+sudo mkdir -p /mnt/mynfs/infolog/stdlog
+sudo cp $STORAGE_DIR/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog
 # 创建 MySQL 用户
 sudo groupadd -g 27 mysql
 sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
