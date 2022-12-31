@@ -77,7 +77,7 @@ sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 # 在计算服务器上运行如下指令
 #安装依赖
 sudo yum config-manager --set-enabled powertools
-sudo yum install liburing gflags libcurl
+sudo yum install libaio liburing gflags libcurl
 # 启动计算进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
 ```
