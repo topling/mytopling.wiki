@@ -96,7 +96,7 @@ sudo yum install libaio liburing gflags libcurl
 
 ### 3.2.1 创建程序运行用户并部署本地私有文件 (如日志文件目录)
 
-如果您有 [topling-rocks](https://github.com/rockeet/topling-rocks) github 仓库的权限，您编译出来的 ToplingDB 会包含企业版插件模块，从而以下操作步骤中以及 start-mysqld.sh 脚本中的 mytopling-community.json，您可以将其替换为 mytopling-enterprise.json，以启用企业版插件模块。
+如果您有 topling-rocks github 私有仓库的权限，您编译出来的 ToplingDB 动态库会包含企业版插件模块，从而以下操作步骤中以及 start-mysqld.sh 脚本中的 mytopling-community.json，您可以将其替换为 mytopling-enterprise.json，以启用企业版插件模块。
 
 ```bash
 # 创建日志目录
