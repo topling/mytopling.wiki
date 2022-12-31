@@ -118,20 +118,18 @@ mkdir /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 ```
 
-## 3.2.3 启动 MyTopling
- **注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
- 中的 `http_workers` 为你的计算服务器地址，否则不会激活分布式 Compact
+## 3.2.3 启动 MyTopling 数据库服务进程
+**注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
+中的 `http_workers` 为你的计算服务器地址，否则不会激活分布式 Compact
 
- 在 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json:` 中
-
- 将 `http://10.0.0.1:8000` 修改为你的计算服务器的地址
+将 http_workers 修改为你的计算服务器的地址：
  ```json
 "http_workers": [
     "// 这里修改为 dcompact-worker 服务器的地址",
     "http://10.0.0.1:8000"
 ],
  ```
-上面修改完之后, 启动 MyTopling:
+上面修改完之后, 启动 MyTopling 数据库服务进程:
 ```bash
 # 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
@@ -145,9 +143,9 @@ chmod +x /storage/mytopling-scripts/start-mysqld.sh
 su mysql -s /storage/mytopling-scripts/start-mysqld.sh
 ```
 
-### 连接 mysql
+### 使用 mysql 客户端连接 MyTopling
 ```bash
-# 连接 mysql，在 MyTopling 数据库服务器上，本地连接
+# 连接 MyTopling，在 MyTopling 数据库服务器上，本地连接
 mysql -S /tmp/mysql.sock
 ```
 
