@@ -1,6 +1,4 @@
-本文档旨在帮助用户在完成一个 ToplingDB 开源版的私有化部署。
-
-用户需要自行解决代码库下载的网络问题以及共享存储的部署和挂载的问题。此外，开源版 ToplingDB 和企业版 ToplingDB 虽然具有相同的使用流程，但二者有着显著的性能差距。
+本文档旨在帮助用户在完成一个 MyTopling 的私有化部署。用户需要自行解决 github 连接不稳定的网络问题以及共享存储（通常是 NFS）的部署和挂载。
 
 # 1. 编译环境
 本文档的演示环境使用 RedHat 系的 AlmaLinux 8.6 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
