@@ -16,7 +16,7 @@
 /mnt/mynfs/wal     | MyTopling Write-Ahead-Log 目录
 /mnt/mynfs/infolog | MyTopling infolog 目录
 
-本文档假定您按照以上的建议目录结构进行安装部署。
+**注意：** 本文档假定您按照以上的建议目录结构进行安装部署。如果需要修改这些目录，务必将所有引用这些目录的地方一起修改，包括本文档中的所有脚本片段以及 MyTopling github 仓库中 `mytopling-scripts` 目录中的所有文件中引用这些目录的地方。
 
 # 2. 在编译机上 clone 代码并编译
 编译主机建议使用 32 核心及以上的配置，此配置下，编译安装时间约 20 分钟。
