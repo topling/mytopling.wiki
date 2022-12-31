@@ -10,7 +10,7 @@
 首先，三台主机均挂载 NFS 到 /mnt/mynfs 上作为共享目录，将程序也安装到 NFS 中可以极大地简化部署与安装流程，建议目录结构：
 目录 | 说明
 -------------------|----
-/mnt/mynfs/opt     | 脚本，程序与动态库安装目录，即通常所说的 PREFIX
+/mnt/mynfs/opt     | 程序与动态库安装目录，即通常所说的 PREFIX
 /mnt/mynfs/datadir | MyTopling 数据目录
 /mnt/mynfs/infolog | MyTopling infolog 目录
 
