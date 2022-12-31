@@ -12,6 +12,8 @@
 -------------------|----
 /mnt/mynfs/opt     | 程序与动态库安装目录，即通常所说的 PREFIX
 /mnt/mynfs/datadir | MyTopling 数据目录
+/mnt/mynfs/log-bin | MyTopling binlog 目录
+/mnt/mynfs/wal     | MyTopling Write-Ahead-Log 目录
 /mnt/mynfs/infolog | MyTopling infolog 目录
 
 本文档假定您按照以上的建议目录结构进行安装部署。
