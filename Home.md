@@ -98,8 +98,8 @@ sudo yum install libaio liburing gflags libcurl
 
 ```bash
 # 创建日志目录
-sudo mkdir -p /mnt/mynfs/infolog/stdlog
-sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog
+sudo mkdir -p /mnt/mynfs/infolog/mytopling-instance-1/stdlog
+sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-1
 # 创建 MySQL 用户
 sudo groupadd -g 27 mysql
 sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
