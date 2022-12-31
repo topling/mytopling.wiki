@@ -111,11 +111,9 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/private
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
 export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
 mkdir /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-/mnt/mynfs/opt/bin/mysqld \
-    --initialize-insecure \
-    --datadir=/mnt/mynfs/datadir/mytopling-instance-1 \
-    --skip-grant-tables
 chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
+/mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
+    --datadir=/mnt/mynfs/datadir/mytopling-instance-1
 ```
 
 ## 3.2.3 启动 MyTopling 数据库服务进程
@@ -139,8 +137,8 @@ sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 
 ```bash
 sudo ulimit -n 100000
-chmod +x /storage/mytopling-scripts/start-mysqld.sh
-su mysql -s /storage/mytopling-scripts/start-mysqld.sh
+chmod +x /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
+su mysql -s /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 ```
 
 ### 使用 mysql 客户端连接 MyTopling
