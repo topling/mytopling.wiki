@@ -41,6 +41,7 @@ ToplingDB 进行了良好的模块化，各个插件模块分别位于 github �
 git clone https://github.com/topling/toplingdb.git
 cd toplingdb
 git submodule update --init --recursive
+ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts # silent git
 make -j`nproc` DEBUG_LEVEL=0 shared_lib
 sudo make install-shared PREFIX=/mnt/mynfs/opt
 ```
