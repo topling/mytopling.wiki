@@ -33,7 +33,7 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
 现在开始编译与安装，请在相同的目录下（例如您的 HOME 目录）编译安装 ToplingDB 与 MyTopling：
 
 ## 2.2 编译与安装 ToplingDB
-ToplingDB 进行了良好的模块化，各个插件模块分别位于 github 的不同仓库中，在 ToplingDB 的编译过程中，Makefile 会自动从 github 上 clone 各个插件模块，其中的插件模块 topling-rocks 是 github 私有仓库（ToplingDB 企业版插件模块），普通用户没有访问权限，会输出报错信息，社区版用户忽略该报错信息即可。
+ToplingDB 进行了良好的模块化，各个插件模块分别位于 github 的不同仓库中，在 ToplingDB 的编译过程中，Makefile 会自动从 github 上 clone 各个插件模块，其中的插件模块 topling-rocks 是 github 私有仓库（ToplingDB 企业版插件模块），社区用户没有访问权限，会输出报错信息，忽略该报错信息即可。
 
 ``` bash
 git clone https://github.com/topling/toplingdb.git
