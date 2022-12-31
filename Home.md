@@ -91,7 +91,7 @@ sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
 
 ```bash
 sudo yum config-manager --set-enabled powertools
-sudo yum install liburing gflags libcurl libaio
+sudo yum install libaio liburing gflags libcurl
 ```
 
 ### 3.2.1 创建程序运行用户并部署本地私有文件 (如日志文件目录)
