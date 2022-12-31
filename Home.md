@@ -23,8 +23,9 @@
 
 请您自行解决 github 不可访问的问题（例如通过可靠的代理服务器或使用阿里云海外区域的 ECS）。
 
-``` bash
 ## 2.1 安装依赖
+
+``` bash
 sudo yum config-manager --set-enabled powertools
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
