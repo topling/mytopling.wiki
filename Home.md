@@ -62,7 +62,7 @@ sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 
 # 3. 部署与运行
 
-在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享盘 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
+在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享存储 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
 
 ## 3.1 在 dcompact 服务器上启动 dcompact_worker 进程
 
