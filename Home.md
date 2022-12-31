@@ -114,7 +114,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/mysqlrouter/private
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/private
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
 export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
-mkdir /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
+mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 /mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
     --datadir=/mnt/mynfs/datadir/mytopling-instance-1
