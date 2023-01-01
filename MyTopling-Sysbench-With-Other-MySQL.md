@@ -48,7 +48,7 @@ SELECT length(c) FROM sbtest{idx} WHERE k >= {rand} LIMIT {range_size}
 ```mysql
 SELECT id, k, c, pad FROM sbtest1 WHERE k IN (...)
 ```
-修改为（详情可参见此提交记录）：
+修改为（详情可参见此[提交记录](https://github.com/topling/sysbench/commit/e9ea09fd064fb46070b9dd6fee74e86183f71ac1)）：
 ```mysql
 SELECT id, k, length(c), length(pad) FROM sbtest1 WHERE k IN (...)
 ```
@@ -58,8 +58,8 @@ MyTopling 和其它 MySQL 发行版使用 ECS 云服务器，也是 8c32g，数�
 
 存储 | ECS 规格(8c32g) | CPU 型号 | CPU 基频 | CPU 睿频 | 网络 PPS | 网络带宽 | 综合性能
 -----|-----------------|---------|----------|---------|----------|---------|---------
-性能型 NAS | ecs.g7.2xlarge | Xeon 8369B | 2.7G | 3.5G | 160万 | 5G~10G | 稍强
-本地 SSD | ecs.i3g.2xlarge | Xeon 8269CY | 2.5G | 3.2G | 175万 | 3G~10G | 稍弱
+性能型 NAS | [ecs.g7.2xlarge](https://help.aliyun.com/document_detail/25378.html#g7) | Xeon 8369B | 2.7G | 3.5G | 160万 | 5G~10G | 稍强
+本地 SSD | [ecs.i3g.2xlarge](https://help.aliyun.com/document_detail/25378.html#i3g) | Xeon 8269CY | 2.5G | 3.2G | 175万 | 3G~10G | 稍弱
 
 因为 PolarDB 没有 binlog，所以其它 MySQL 也一律关闭 binlog，但 InnoDB 的 Redo Log 和 ToplingDB/RocksDB 的 WAL Log 都是打开的，innodb_flush_log_at_trx_commit 和 rocksdb_flush_log_at_trx_commit 均为 2（每秒刷盘）。
 
@@ -82,10 +82,10 @@ Compact  | 分布式	| 本机 | NA | NA
 部分 sysbench 测试，要求 table 数量必须为 1，为统一起见，对所有测试我们都将 table 数量设为 1。
 对随机数据和文件数据，我们分别测试了：
 
-      -      | table 数量 | 行数(row) | 数据尺寸 | 平均每行
+  数据来源    | table 数量 | 行数(row) | 数据尺寸 | 平均每行
 -------------|------------|-----------|---------|---------
-随机生成数据  | 1          | 2 亿      |40 G     | 约 200 字节
-wikipedia文件 | 1         | 3800 万   | 109 G  | 约 2.8 KB
+随机生成数据  | 1          | 2 亿      | 40 G    | 约 200 字节
+wikipedia 文件 | 1         | 3800 万   | 109 G  | 约 2.8 KB
 
 ## （四）测试结果
 可以看到，PolarDB 确实名不虚传，综合性能比原版 MySQL 和 MyRocks 高很多。
@@ -101,7 +101,7 @@ MyTopling 得益于分布式 Compact 和可检索内存压缩等一系列先进�
    * 使用本地 SSD 时，除覆盖索引之外，MyTopling 的所有指标均领先 PolarDB
 
 ### 4.1. wikipedia 真实数据
-在 wikipdia 的测试中，我们增加了一个 PolarDB-C，指 PolarDB 开启 ROW_FORMAT=COMPRESSED，其它参数完全一样。
+在 wikipdia 的测试中，我们增加了一个 **PolarDB-C** ，指 PolarDB 开启 `ROW_FORMAT=COMPRESSED`，其它参数完全一样。
 
 #### 4.1.1. 测试的各个阶段
 我们将整个测试分成了多个阶段：prepare，read，compact，read，write，read。
@@ -110,6 +110,7 @@ MyTopling 得益于分布式 Compact 和可检索内存压缩等一系列先进�
 uncompacted | prepare 之后，compact 之前的空间占用
 ------------|-----------------------------------
 compacted |compact 之后，write 之前的空间占用
+
 ![image](https://user-images.githubusercontent.com/1574991/210159906-79d77f3c-51ff-4937-bb82-0ec509968ce4.png)
 
 **注1：** 图中未显示 write 测试之后的空间占用，因为各个 DB write 速度不同，但测试时间相同，导致 write 的数据量不同，总的空间占用没有可比性。
