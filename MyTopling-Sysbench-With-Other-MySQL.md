@@ -1,7 +1,6 @@
-MyTopling 是基于 ToplingDB 的 MySQL，分叉自 MyRocks，ToplingDB 则分叉自 RocksDB，兼容 RocksDB 接口，从而 MyTopling 可以复用 MyRocks 的大部分成果。
+MyTopling 是基于 [ToplingDB](https://github.com/topling/toplingdb) 的 MySQL，分叉自 MyRocks，ToplingDB 则分叉自 RocksDB，兼容 RocksDB 接口，从而 MyTopling 可以复用 MyRocks 的大部分成果。
 
-本测试报告发布时，MyTopling 也同时开源，MyTopling 下层的 ToplingDB 早已开源，Topling 的高性能 MemTable 和 WBWI 也已开源许久（只需通过 SidePlugin 配置）。从而 MyTopling 体系中尚未开源的部分只剩下分布式 Compact 和各种 SST（未来也会逐步开源）。
-目前 MyTopling 通过云原生的 DBaaS 向用户提供，我们为此制作了一个视频教程帮助用户快速上手。
+目前 MyTopling 通过云原生的 DBaaS 向用户提供，我们为此制作了一个 [视频教程](https://www.zhihu.com/zvideo/1555988873901264896) 帮助用户快速上手，用户也可以自己从源码 [[编译、安装、部署 | ]]。
 
 ## （一）sysbench 简介
 [sysbench](https://github.com/akopytov/sysbench) 是一个模块化的、跨平台、多线程基准测试工具，主要用于评估测试各种不同系统参数下的数据库负载情况。它主要包括以下几种方式的测试：
