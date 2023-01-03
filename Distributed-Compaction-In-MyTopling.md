@@ -9,7 +9,7 @@ MyTopling 使用 ToplingZipTable 与 分布式 Compact 黄金组合，把 Compac
 
 很早以前 innodb 使用异步的 libaio 来改善 IO 性能，在过去的岁月里这为 MySQL 的性能提供了极大的改善，但是在硬件的 NVMe 和软件的 io uring 已经普及的今天，MySQL 使用的 aio 就显得有点力不从心了。软件层的开销既大，硬件性能又无法充分发挥。
 
-基于 LSM 的 ToplingDB 存储引擎，其 IO Pattern 与 innodb 有极大的差异：只有顺序追加写，无随机写。这种 IO Pattern 对 Flash 存储非常友好，但是在 NVMe 上，瓶颈仍主要体现在 CPU 上：Compact 对 CPU 的消耗。所以我们把 Compact 转移出去。
+基于 LSM 的 ToplingDB 存储引擎，其 IO Pattern 与 innodb 有极大的差异：只有顺序追加写，无随机写。这种 IO Pattern 对 Flash 存储非常友好，但是在 NVMe 上，瓶颈仍主要体现在 CPU 上：Compact 对 CPU 的消耗。所以我们使用分布式 Compact。
 
 在部署方式上，DB 结点把自己的数据目录通过 NFS 暴露给 compact worker 结点，从而 DB 结点需要付出额外的 NFS 服务开销及相应的网络带宽。好在 NFS 服务的开销很低，并且数据中心的网络带宽也属于比较富裕的资源（例如一般云厂商 8c32g 的云服务器都有高达 10Gb 的网络带宽，16c64g 的网络带宽甚至高达 25Gb）。
 > 这么高的网络带宽仅作为 MySQL 服务根本用不满，白白地浪费掉，就是对金钱的损失。
