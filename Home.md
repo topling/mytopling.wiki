@@ -55,7 +55,6 @@ bash build.sh -DTOPLING_LIB_DIR=/mnt/mynfs/opt/lib \
               -DCMAKE_INSTALL_PREFIX=/mnt/mynfs/opt
 # 编译代码
 cd build-rls
-export LD_LIBRARY_PATH=`pwd`/lib:`pwd`/lib/plugin:plugin_output_directory
 make -j`nproc`
 sudo make install
 # 复制配置文件（现在您位于 build-rls 目录）
@@ -109,10 +108,7 @@ chown mysql:mysql -R /mnt/mynfs/infolog
 
 ## 3.2.2 初始化 MyTopling 数据库
 ```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/mysqlrouter
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/mysqlrouter/private
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/mnt/mynfs/opt/lib/private
+export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
 export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
 mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
