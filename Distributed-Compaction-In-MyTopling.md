@@ -5,7 +5,7 @@ MyTopling 基于 [ToplingDB](https://github.com/topling/toplingdb)，而 [分布
 
 ### 1.1. ToplingZipTable
 MyTopling 使用 ToplingZipTable 与 分布式 Compact 黄金组合，把 Compact 任务转移到专用的计算结点上，移除了 Compact 对 DB 结点 CPU 的消耗，于是 DB 结点对 ToplingZipTable 就只有读操作，而 ToplingZipTable 读操作的开销极低，这就进一步降低了 DB 结点的 CPU 消耗。
-> 相比 RocksDB BlockBasedTable，ToplingZipTable 使用了可检索内存压缩算法，直接在压缩的数据上执行搜索和访问，内存占用更低，读操作的 CPU 开销也更低。相应的代价是创建 ToplingZipTable 的开销较高，大约是 BlockBasedTable + zstd 的 2 倍，通过分布式 Compact，创建 ToplingZipTable 就在 Compact 结点上执行，不需要消耗 DB 结点的算力。
+> 相比 RocksDB BlockBasedTable，ToplingZipTable 使用了可检索内存压缩算法，直接在压缩的数据上执行搜索和访问，内存占用更低，读操作的 CPU 开销也更低。相应的代价是创建 ToplingZipTable 的开销较高，大约是 BlockBasedTable + zstd 的 2 倍，通过分布式 Compact，ToplingZipTable 的创建就在 Compact 结点上执行，不需要消耗 DB 结点的算力。
 
 ### 1.2. 在线服务与 Compact
 按照传统方式，在 DB 结点上，既服务读写请求，又执行 Compact，而这两种计算的需求特征完全不同：
@@ -14,7 +14,7 @@ MyTopling 使用 ToplingZipTable 与 分布式 Compact 黄金组合，把 Compac
 
 这两种计算并发执行时，会互相争抢资源，即便在线计算的优先级更高，但终归还是会被离线计算拖累，所以，在实际应用中，大家都不敢把系统负载跑太高，比如有些业务在规划时就要求在线服务的负载不应高于 30%，实际上可能常年在 10% 左右。
 
-另一方面，在 RocksDB 这种 LSM 引擎中，写操作本身消耗的算力不超过 10%，而写操作引发的 后台线程(Flush & Compact)消耗的算力才是大头，这样综合起来，算力的浪费极大，这实际上就是对金钱的浪费！分布式 Compact 用来优化算力的调度与利用，提高效率，减少浪费：
+另一方面，在 RocksDB 这种 LSM 引擎中，写操作本身消耗的算力不超过 10%，而写操作引发的 后台线程(Flush & Compact)消耗的算力才是大头，这样综合起来，算力的浪费极大，这实际上就是对金钱的浪费！分布式 Compact 用来优化算力的调度与利用率，提高效益，减少浪费：
 * 多个 DB 结点可以共享相同的 Compact 服务器，这样，因为不同 DB 的流量峰值和低谷在时间上的交错，在 Compact 服务器上，对来自不同 DB 结点的 Compact 请求，自然而然地起到平峰错谷的效果，其结果就是提升了资源的利用率
 * Compact 服务器上只运行 Compact，而 Compact 作为离线计算，对延时并不敏感，所以，我们就可以把机器的负载打到很高（例如 90%，对比前面的 30%），从而用另一种方式提升了资源的利用率
 * Compact 计算，可以使用空闲算力，在公有云上（例如阿里云的抢占式实例，AWS Spot Instance），空闲算力的价格非常便宜，最低可以低至 1折！ 从用户的视角，这是降低了计算资源的成本，从公有云厂商的视角，提高了他们的资源利用率，创造了利润！
