@@ -20,7 +20,7 @@ sudo yum -y install nfs-utils libnfsidmap
 ```
 一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。
 
-该配置致力于让您快速搭建一个 NFS，忽略了安全性等相关主题，如有需要您可以查阅更专业的资料和文档。
+这个最简单的配置可以让您快速搭建起一个 NFS，忽略了安全性等相关主题，如有需要您可以查阅更专业的资料和文档。
 
 ```bash
 systemctl start nfs-server
