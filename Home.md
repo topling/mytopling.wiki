@@ -68,9 +68,8 @@ sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 ## 3.1 在 dcompact 服务器上启动 dcompact_worker 进程
 dcompact 指 **分布式 Compact**，本节简述最基本的用法，详情可参考 [dcompact 文档](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md)
 
-**注意，本节在 dcompact 服务器 上执行**
+**注意，本节描述的指令在 dcompact 服务器 上执行**
 
-注意，本节前指令在编译机上执行，本节在 dcompact 服务器上执行，二者分属不同服务器
 ```bash
 # 在计算服务器上运行如下指令
 #安装依赖
