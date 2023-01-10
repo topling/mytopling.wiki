@@ -68,7 +68,7 @@ sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 ## 3.1 在 dcompact 服务器上启动 dcompact_worker 进程
 dcompact 指 **分布式 Compact**，本节简述最基本的用法，详情可参考 [dcompact 文档](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md)
 
-**注意，本节描述的指令在 dcompact 服务器 上执行**
+**注意**：本节描述的指令在 dcompact 服务器上执行
 
 ```bash
 # 在计算服务器上运行如下指令
@@ -78,8 +78,6 @@ sudo yum install libaio liburing gflags libcurl
 # 启动计算进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
 ```
-
-之后 **记录 dcompact 服务器 的 ip 地址** , 下一小节要用
 
 ## 3.2 在数据库服务器 mytopling-instance-1 上
 **注意，本小节在数据库服务器上执行**，因为 dcompact 服务器 由多个数据库服务器共享，所以使用 instance name 来区分不同的数据库服务器（本例中是 mytopling-instance-1）
@@ -120,10 +118,10 @@ chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 **注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
 中的 `http_workers` 为你的 分布式 Compact 服务器 的地址，否则不会激活 分布式 Compact
 
-将 http_workers 修改为你的 分布式 Compact服务器 的地址：
+将 http_workers 修改为你的 分布式 Compact 服务器 的地址：
  ```json
 "http_workers": [
-    "// 这里修改为 dcompact-worker 服务器的地址",
+    "// 这里修改为 dcompact 服务器的地址",
     "http://10.0.0.1:8000"
 ],
  ```
