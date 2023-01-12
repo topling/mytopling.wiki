@@ -46,6 +46,7 @@ sudo make install-shared PREFIX=/mnt/mynfs/opt
 
 ## 2.3 编译与安装 MyTopling
 **注意，请在 ToplingDB 的上级目录执行以下命令**
+
 `git clone` 后，toplingdb 目录和 mytopling 目录应为同级目录。
 ``` bash
 git clone https://github.com/topling/mytopling.git --depth 1
