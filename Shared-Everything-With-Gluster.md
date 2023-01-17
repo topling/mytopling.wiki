@@ -24,7 +24,7 @@ Alibaba Cloud Linux 删除了 centos-release-gluster* 安装 Gluster 需要自�
 
 注：如果没有特别说明，本文后文提到的三台主机特指 `mytopling-instance-1`，`mytopling-instance-2`，`mytopling-instance-3`
 ## 2.2 在 MyTopling 主机上安装 Gluster 并配置
-在三台主机 (mytopling-instance\[1-3\]) 上分别执行以安装 Gluster:
+在三台主机 (mytopling-instance\[1-3\]) 上分别执行以安装 Gluster 服务:
 ```bash
 sudo yum install centos-release-gluster9 -y
 # centos-release-gluster 引用了废弃源，因此需要替换
@@ -38,16 +38,18 @@ sudo systemctl enable glusterfsd --now
 ```
 安装好之后，在 mytopling-instance-1 上执行:
 ```bash
+#只需要在instance-1上执行以下几条指令
 sudo gluster peer probe mytopling-instance-2.mytopling.in 
 sudo gluster peer probe mytopling-instance-3.mytopling.in
 sudo gluster volume create mytopling-volume replica 3 \
-        `hostname -I`:/nvme1/gluster \
+         mytopling-instance-1.mytopling.in:/nvme1/gluster \
         mytopling-instance-2.mytopling.in:/nvme1/gluster \
         mytopling-instance-3.mytopling.in:/nvme1/gluster force
 sudo gluster volume start mytopling-volume
 ```
 此时新建的 Gluster 三副本镜像卷可用, 在三台主机上分别执行下面命令，执行将之挂载到 `/mnt/mynfs` 下:
 ```bash
+#三台主机执行下述命令
 sudo mkdir /mnt/mynfs -p
 sudo mount -t glusterfs localhost:/mytopling-volume /mnt/mynfs
 ```
@@ -72,7 +74,7 @@ sudo mount -t glusterfs mytopling-instance-1.mytopling.in:/mytopling-volume /mnt
 注意，执行本文的流程 **不要执行** [私有化部署](Home) 中第 **二节之后的指令**，否则主从可能部署失败!
 
 # 4. 配置运行环境
-在 **所有主机** 上分别执行以安装依赖并创建数据库用户:
+在 **所有四台主机** 上分别执行以安装依赖并创建数据库用户:
 ```bash
 sudo yum config-manager --set-enabled powertools
 sudo yum install libaio liburing gflags libcurl -y
@@ -83,7 +85,7 @@ sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
 ## 5.1 启动 dcompact 服务
 在dcompact运行
 ```bash
-# 启动计算进程
+# 在 dcompact 启动计算进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/cluster/start-dcompact-instance-1.sh
 ```
 ## 5.2 初始化主库并启动
@@ -93,10 +95,18 @@ export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
 export TOPLING_SIDEPLUGIN_CONF=TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/cluster/mytopling-insatnce-1.json
 sudo mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-sudo /mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
+sudo mkdir -p /mnt/mynfs/infolog/mytopling-instance-1/stdlog
+sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-1
+sudo LD_LIBRARY_PATH=$LD_LIBRARY_PATH /mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
     --datadir=/mnt/mynfs/datadir/mytopling-instance-1
-sudo chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
+sudo chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal,infolog}/mytopling-instance-1
 ```
+在启动进程前，建议检测Dcompact服务器的可用性:
+```bash
+curl http://dcompact-instance-1.mytopling.in:8000
+```
+应该返回一串HTML字符串
+
 启动 MyTopling 数据库服务进程:
 ```bash
 # 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
@@ -121,6 +131,7 @@ su mysql -s /mnt/mynfs/opt/mytopling-scripts/cluster/start-mytopling-instance-1.
 ```bash
 sudo mkdir /mnt/mynfs/{datadir,infolog}/mytopling-instance-2 -p
 sudo cp /mnt/mynfs/datadir/mytopling-instance-1/* /mnt/mynfs/datadir/mytopling-instance-2/ -r
+sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-2
 sudo chown mysql:mysql -R /mnt/mynfs/{datadir,infolog}/mytopling-instance-2
 sudo sed -i "/^server-uuid/cserver-uuid=`uuidgen`" /mnt/mynfs/datadir/mytopling-instance-2/auto.cnf
 sudo /mnt/mynfs/opt/mytopling-scripts/cluster/start-mytopling-instance-2.sh
@@ -136,6 +147,7 @@ sudo /mnt/mynfs/opt/mytopling-scripts/cluster/start-mytopling-instance-2.sh
 ```bash
 sudo mkdir /mnt/mynfs/{datadir,infolog}/mytopling-instance-3 -p
 sudo cp /mnt/mynfs/datadir/mytopling-instance-1/* /mnt/mynfs/datadir/mytopling-instance-3/ -r
+sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-2
 sudo chown mysql:mysql -R /mnt/mynfs/{datadir,infolog}/mytopling-instance-3
 sudo sed -i "/^server-uuid/cserver-uuid=`uuidgen`" /mnt/mynfs/datadir/mytopling-instance-3/auto.cnf
 sudo /mnt/mynfs/opt/mytopling-scripts/cluster/start-mytopling-instance-3.sh
