@@ -12,7 +12,7 @@ Alibaba Cloud Linux 删除了 centos-release-gluster* 安装 Gluster 需要自�
 本节可以作为 [私有化部署](Home.md) 环境的前置。完成本节操作后，可以提供一个挂载到/nfs/mynfs的共享盘。
 ## 2.1 准备硬件环境
 * 四台安装了 AlmaLinux 8 的主机，内网互通，推荐万兆以上以太网互联
-* 其中三台拥有一块挂载到 /nvme1 的固态硬盘，硬盘格式化为 xfs
+* 其中三台(mytopling-instance-[1-3])拥有一块挂载到 /nvme1 的固态硬盘，硬盘格式化为 xfs
 * 为内网 DNS 设置为如下内容:
 ```
 <mytopling-instance-1 的 ip>  mytopling-instance-1.mytopling.in
@@ -39,6 +39,7 @@ sudo systemctl enable glusterfsd --now
 安装好之后，在 mytopling-instance-1 上执行:
 ```bash
 #只需要在instance-1上执行以下几条指令
+#注意,此时instance-[1-3]上的ssd应该已经挂载到/nvme1下，参见上一章，准备硬件环境
 sudo gluster peer probe mytopling-instance-2.mytopling.in 
 sudo gluster peer probe mytopling-instance-3.mytopling.in
 sudo gluster volume create mytopling-volume replica 3 \
