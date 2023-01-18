@@ -36,7 +36,7 @@ sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
 ToplingDB 进行了良好的模块化，各个插件模块分别位于 github 的不同仓库中，在 ToplingDB 的编译过程中，Makefile 会自动从 github 上 clone 各个插件模块，其中的插件模块 topling-rocks 是 github 私有仓库（ToplingDB 企业版插件模块），社区用户没有访问权限，会输出报错信息，忽略该报错信息即可。
 
 ``` bash
-git clone https://github.com/topling/toplingdb.git
+git clone https://github.com/topling/toplingdb.git --depth 1
 cd toplingdb
 git submodule update --init --recursive
 ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts # silent git
@@ -144,14 +144,14 @@ su mysql -s /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 ### 使用 mysql 客户端连接 MyTopling
 ```bash
 # 连接 MyTopling，在 MyTopling 数据库服务器上，本地连接
-mysql -S /tmp/mysql.sock
+/mnt/mynfs/opt/bin/mysql
 ```
 
 # 4. 其他信息
 ## 4.1 关于主从同步
 * 修改启动脚本中的 GTID mode 相关选项以及 server-id 后, MyTopling 可以直接作为从库，和经典 MySQL 主从同步表现相同
 * 如果让 MyTopling 作为主库, 标准 MySQL 作为从库，需要删除启动选项中的 `--binlog-ddl-only=ON`。注意：修改此选项会导致 binlog 体积增加，增加后的 binlog 大小将和经典 MySQL 的 binlog 大小相同。
-* MyTopling **支持 shared-storage 架构的集群方案**，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，相关文档正在编写中。
+* MyTopling **支持 shared-storage 架构的集群方案**，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，参考[配置基于Gluster的主从](./Shared-Everything-With-Gluster.md)。
 
 ## 4.2 计算集群的弹性伸缩
 dcompact 集群支持计算节点的弹性伸缩和 NAS 的动态挂载，但是需要配置 nginx 转发服务器并修改相关选项，相应文档编写中
