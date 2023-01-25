@@ -114,6 +114,7 @@ mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 /mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
     --datadir=/mnt/mynfs/datadir/mytopling-instance-1
+chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1 # must
 ```
 
 ### 3.2.3 启动 MyTopling 数据库服务进程
