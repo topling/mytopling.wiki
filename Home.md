@@ -105,7 +105,7 @@ sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
 chown mysql:mysql -R /mnt/mynfs/infolog
 ```
 
-## 3.2.2 初始化 MyTopling 数据库
+### 3.2.2 初始化 MyTopling 数据库
 ```bash
 export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
 export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
@@ -116,7 +116,7 @@ mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
 ```
 
-## 3.2.3 启动 MyTopling 数据库服务进程
+### 3.2.3 启动 MyTopling 数据库服务进程
 **注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
 中的 `http_workers` 为你的 分布式 Compact 服务器 的地址，否则不会激活 分布式 Compact
 
