@@ -1,3 +1,5 @@
+### [English version](https://github.com/topling/mytopling-wiki-en/wiki/Distributed-Compaction-In-MyTopling)
+
 # 在 MyTopling 中使用分布式 Compact
 
 ## 1. 分布式 Compact

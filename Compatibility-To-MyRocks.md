@@ -1,3 +1,5 @@
+### [English version](https://github.com/topling/mytopling-wiki-en/wiki/Compatibility-To-MyRocks)
+
 # 与 MyRocks 的兼容性
 1. MyTopling 与 MyRocks 几乎完全兼容，并且，为了兼容性，MyTopling 的引擎名称也仍然叫 rocksdb，数据库的变量名称仍然是 `rocksdb-xxxx`
 1. MyTopling 新增了几个变量，并且有合理的默认值

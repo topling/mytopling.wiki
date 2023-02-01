@@ -1,3 +1,5 @@
+### [English version](https://github.com/topling/mytopling-wiki-en/wiki)
+
 本文档旨在帮助用户在完成一个 MyTopling 的私有化部署。用户需要自行解决 github 连接不稳定的网络问题以及共享存储（通常是 NFS）的部署和挂载（[[NFS 快速入门 | NFS Quick Start]]）。
 
 # 1. 编译环境
