@@ -186,9 +186,9 @@ MyTopling 通过拥抱云原生，同时优化了性能与成本(存储+计算)�
 ### 4.2. 随机生成的数据
 对随机生成数据的测试，无 PolarDB-C（ROW_FORMAT=COMPRESSED）及以下差异：
 
-MyTopling NAS | acceptCompressionRatio=0.55
+MyTopling NAS | acceptCompressionRatio=0.80
 --------------|-----------------------------
-MyTopling SSD | acceptCompressionRatio=0.80
+MyTopling SSD | acceptCompressionRatio=0.55
 
 压缩后的数据大于未压缩的 XX 倍时，放弃压缩，这是因为越是难以压缩的数据，压缩解压需要消耗的 CPU 越多，同时存储空间上的收益也越少，这是一个双重劣势。而随机生成的数据难以压缩（真实的业务数据也有一些难以压缩），这是一种巨大的浪费，所以 acceptCompressionRatio 是一个阈值，来划定“容易压缩”与“难以压缩”的界线。
 
