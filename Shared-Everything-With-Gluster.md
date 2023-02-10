@@ -64,7 +64,8 @@ sudo sed -i 's|#baseurl=http://mirror.centos.org/$contentdir|baseurl=http://vaul
 sudo yum install glusterfs-fuse -y
 # 挂载共享存储
 sudo mkdir /mnt/mynfs -p
-sudo mount -t glusterfs mytopling-instance-1.mytopling.in:/mytopling-volume /mnt/mynfs
+# dcompact 端已开启 dynamic mount, 因此此行挂载命令不是必须的
+# sudo mount -t glusterfs mytopling-instance-1.mytopling.in:/mytopling-volume /mnt/mynfs
 ```
 此时运行环境等效于 [私有化部署](Home) 开篇要求的共享存储运行环境。
 # 3. 编译安装 MyTopling
