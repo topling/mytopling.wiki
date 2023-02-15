@@ -18,7 +18,7 @@ Alibaba Cloud Linux 删除了 centos-release-gluster* 安装 Gluster 需要自�
 <mytopling-instance-1 的 ip>  mytopling-instance-1.mytopling.in
 <mytopling-instance-2 的 ip>  mytopling-instance-2.mytopling.in
 <mytopling-instance-3 的 ip>  mytopling-instance-3.mytopling.in
-<dcompact-instance-1  的 ip>  dcompact-instance-1.mytopling.in
+<dcompact-instance-1  的 ip>   dcompact-instance-1.mytopling.in
 ```
 如果没有 DNS 服务器，将上面内容添加到每一台主机的 /etc/hosts 下
 
@@ -43,7 +43,7 @@ sudo systemctl enable glusterfsd --now
 sudo gluster peer probe mytopling-instance-2.mytopling.in
 sudo gluster peer probe mytopling-instance-3.mytopling.in
 sudo gluster volume create mytopling-volume replica 3 \
-         mytopling-instance-1.mytopling.in:/nvme1/gluster \
+        mytopling-instance-1.mytopling.in:/nvme1/gluster \
         mytopling-instance-2.mytopling.in:/nvme1/gluster \
         mytopling-instance-3.mytopling.in:/nvme1/gluster force
 sudo gluster volume start mytopling-volume
