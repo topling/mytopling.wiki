@@ -68,7 +68,7 @@ sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
 在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享存储 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
 
 ## 3.1 在 dcompact 服务器上启动 dcompact_worker 进程
-dcompact 指 **分布式 Compact**，本节简述最基本的用法，详情可参考 [dcompact 文档](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md)
+dcompact 指 **分布式 Compact**，本节简述最基本的用法，详情可参考 [dcompact 文档](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md)， MySQL 传统基于 binlog 复制的主从，和 MyTopling 自身基于共享存储的主从，均可使用 dcompact。
 
 **注意**：本节描述的指令在 dcompact 服务器上执行
 
