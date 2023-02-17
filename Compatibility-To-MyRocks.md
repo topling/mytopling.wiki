@@ -18,7 +18,18 @@ ALWAYS_LOCK_BY_GET|bool|false|仅内部调试用，用户不应设置该变量
 BULK_LOAD_DEL_TMP|bool|true|是否删除 bulk load 过程中产生的临时 DB 目录，用于调试，查看日志
 TOPLINGDB_CACHE_SST_FILE_ITER|bool|false|此为 ToplingDB 引擎变量，指定是否在 DB Iterator 中缓存 SST 的 Iterator，一般与 rocksdb_reuse_iter 配合使用
 SidePluginRepo_DebugLevel|int|0|仅为调试用
-TOPLING_IO_PROVIDER|enum|uring|可选值有{sync,posix,aio,uring}<table><tr><th>sync</th><td>直接用 pread/pwrite</td></tr><tr><th>posix</th><td>posix aio</td></tr><tr><th>aio</th><td>linux native aio</td></tr><tr><th>uring</th><td>io uring</td></tr></table> 如果未定义该环境变量，并且内核很旧，默认值会变成 `posix`, 如果在很旧的内核定义了该环境变量为 uring, 我们会尊重用户的选择，认为这个旧内核 backport 了 io uring
+
+## 环境变量 TOPLING_IO_PROVIDER
+MyTopling 中 MRR 使用了 ToplingDB 中的 MultiGet, 其底层使用了异步 IO，该异步 IO 的实现方式有多种，默认为 uring, 可选值有:
+<table>
+<tr><th>sync</th><td>直接用 pread/pwrite</td></tr>
+<tr><th>posix</th><td>posix aio</td></tr>
+<tr><th>aio</th><td>linux native aio</td></tr>
+<tr><th>uring</th><td>io uring</td></tr>
+</table>
+如果未定义该环境变量，并且内核很旧，默认值会变成 `posix`, 如果在很旧的内核定义了该环境变量为 uring, 我们会尊重用户的选择，认为这个旧内核 backport 了 io uring。
+
+`posix` aio 在 glibc 中是通过线程池实现的，所以我们另有一个可选环境变量 `TOPLING_IO_POSIX_THREADS` 来指定线程数，glib 中的默认值是 20 个线程。
 
 ## MyTopling 禁用的 MyRocks 特性
 1. 用户通过 COMMENT 指定的自定义 CF 会被忽略，但是不影响 SQL 语句的语义
