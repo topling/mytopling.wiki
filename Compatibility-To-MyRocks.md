@@ -9,6 +9,7 @@
 rocksdb_async_queue_depth|int|32|在 [MRR](https://dev.mysql.com/doc/refman/8.0/en/mrr-optimization.html) 中，异步 IO 的队列深度，设为 0 表示禁用异步 IO，MRR 是通过 DB::MultiGet 实现的
 rocksdb_enable_auto_sort_sst|bool|true|该选项仅在 mytopling 的 json 配置中定义了 名为 `auto_sort` 的 TableFactory 时才有效
 rocksdb_reuse_iter|bool|false|在同一 MySQL 连接中复用 Iterator 对象，但长寿的空闲连接会导致内存泄露，所以默认值为 false
+rocksdb_bulk_load_subcompactions|int|7| bulk load & create index subcompactions
 
 ## MyTopling 环境变量
 变量名|变量类型|默认值|解释说明
