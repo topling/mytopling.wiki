@@ -33,7 +33,7 @@ MyTopling 中 MRR 使用了 ToplingDB 中的 MultiGet, 其底层使用了异步 
 
 如果未定义该环境变量，并且内核很旧，默认值会变成 `posix`, 如果在很旧的内核定义了该环境变量为 uring, 我们会尊重用户的选择，认为这个旧内核 backport 了 io uring。
 
-`posix` aio 在 glibc 中是通过线程池实现的，所以我们另有一个可选环境变量 `TOPLING_IO_POSIX_THREADS` 来指定线程数，glib 中的默认值是 20 个线程。
+`posix` aio 在 glibc 中是通过线程池实现的，所以我们另有一个可选环境变量 `TOPLING_IO_POSIX_THREADS` 来指定线程数，glibc 中的默认值是 20 个线程。
 
 ## MyTopling 禁用的 MyRocks 特性
 1. 用户通过 COMMENT 指定的自定义 CF 会被忽略，但是不影响 SQL 语句的语义
