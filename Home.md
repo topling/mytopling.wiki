@@ -152,7 +152,7 @@ su mysql -s /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 
 # 4. 其他信息
 ## 4.1 关于主从同步
-MyTopling 支持 **Shared Storage** 架构的集群方案，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，参考[配置基于Gluster的主从](Shared-Everything-With-Gluster)。本示例中的 start-mysqld.sh 中有个启动参数 `--binlog-ddl-only=ON`，表示该结点作为主库时，产生的 binlog 只包含 ddl 操作，基于共享存储的从库只需要保持跟主库相同的数据字典即可，底层的 ToplingDB 存储引擎会与主库保持数据一致性。这样的从库可以秒级拉起新结点，并立刻开始服务只读查询。
+MyTopling 支持 **Shared Storage** 架构的集群方案，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，参考[配置基于Gluster的主从](Shared-Everything-With-Gluster)。本示例中的 start-mysqld.sh 中的启动参数 `--binlog-ddl-only=ON` 就是用于这个目的，表示该结点作为主库时，产生的 binlog 只包含 ddl 操作，基于共享存储的从库只需要保持跟主库相同的数据字典即可，底层的 ToplingDB 存储引擎会与主库保持数据一致性。这样的从库可以秒级拉起新结点，并立刻开始服务只读查询。
 
 * 修改启动脚本中的 GTID mode 相关选项以及 server-id 后, MyTopling 可以直接作为从库，和经典 MySQL 主从同步表现相同
 * 如果让 MyTopling 作为主库, 标准 MySQL 作为从库，需要删除启动选项中的 `--binlog-ddl-only=ON`。注意：修改此选项会导致 binlog 体积增加，增加后的 binlog 大小将和经典 MySQL 的 binlog 大小相同。
