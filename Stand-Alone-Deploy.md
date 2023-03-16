@@ -5,7 +5,7 @@ MyTopling 也可以单机运行，不使用共享存储模型，也不使用分�
 ```
 sudo tar xzf mytopling-centos7.tar.gz -C /
 ```
-该命令将 mytopling 安装到 /mnt/mynfs/opt，这只是一个目录而已，并非表示 mount 的新文件系统，其中 mynfs 页只是一个名字，并非必须是 nfs 文件系统。
+该命令将 mytopling 安装到 /mnt/mynfs/opt，这只是一个目录而已，并非表示 mount 的新文件系统，其中 mynfs 也只是一个名字，并非必须是 nfs 文件系统。
 
 安装好的 mytopling 目录配置如下：
 
