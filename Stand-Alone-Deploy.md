@@ -7,7 +7,7 @@ MyTopling 也可以单机运行，不使用共享存储模型，也不使用分�
 ```bash
 sed -i 's/"dcompact_min_level": 2/&0/' mytopling-enterprise.json
 ```
-让 L2 和 L3 使用 light_zip，可以用很小的压缩率代价，换取较大的 Compact 性能，运行以下命令：
+让 L2 和 L3 使用 light_zip，可以用很小的压缩率代价，显著提升 Compact 性能，运行以下命令：
 ```
 sed -i 's/"sng", "sng",/& "light_dzip", "light_dzip",/' mytopling-enterprise.json
 ```
