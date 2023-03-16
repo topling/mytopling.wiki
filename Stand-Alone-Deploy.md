@@ -30,3 +30,9 @@ sed -i 's/"dcompact_min_level": 2/&0/' mytopling-enterprise.json
 ```
 sed -i 's/"sng", "sng",/& "light_dzip", "light_dzip",/' mytopling-enterprise.json
 ```
+
+## 启动 mytopling
+```
+# 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
+sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
+```
