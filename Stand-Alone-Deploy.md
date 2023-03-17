@@ -1,3 +1,9 @@
+## 前置依赖
+```
+sudo yum install libaio gflags libcurl
+sudo yum install liburing # 在支持 io uring 的 linux 内核上
+```
+
 ## 单机部署
 MyTopling 也可以单机运行，不使用共享存储模型，也不使用分布式 Compact。
 
