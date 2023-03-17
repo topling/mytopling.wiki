@@ -28,6 +28,18 @@ sudo tar xzf mytopling-centos7.tar.gz -C /
 
 如需要修改这些配置，最简单的办法是在 /mnt/mynfs 目录下创建相应名称的软连接，指向实际位置。
 
+## 初始化数据库目录（用 root 用户）
+```
+mkdir -p /mnt/mynfs/infolog/mytopling-instance-1/stdlog
+cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-1
+export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
+export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
+export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
+mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
+/mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
+    --datadir=/mnt/mynfs/datadir/mytopling-instance-1
+```
+
 ## 关闭分布式 Compact
 [mytopling-enterprise.json](https://github.com/topling/mytopling/blob/topling-8.0.28-2023-01-20-c75bf30d-public/mytopling-scripts/mytopling-enterprise.json) 位于安装目录下的 mytopling-scripts 子目录中，其中默认配置了分布式 Compact，并且所有 Level 都是压缩率优先的。
 
