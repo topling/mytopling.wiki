@@ -1,6 +1,9 @@
 ## 前置依赖
 ```
 sudo yum install libaio gflags libcurl
+```
+如果是支持 io uring 的 linux 内核，再安装 liburing：
+```
 sudo yum install liburing # 在支持 io uring 的 linux 内核上
 ```
 
