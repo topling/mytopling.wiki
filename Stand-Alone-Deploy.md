@@ -35,7 +35,7 @@ sudo tar xzf mytopling-centos7.tar.gz -C /
 ## （三）关闭分布式 Compact
 [mytopling-enterprise.json](https://github.com/topling/mytopling/blob/topling-8.0.28-2023-01-20-c75bf30d-public/mytopling-scripts/mytopling-enterprise.json) 位于安装目录下的 mytopling-scripts 子目录中，其中默认配置了分布式 Compact，并且所有 Level 都是压缩率优先的。
 
-要关闭分布式 Compact，运行以下命令：
+要关闭分布式 Compact，运行以下命令（目前默认已关闭）：
 ```bash
 sed -i 's/"dcompact_min_level": 2/&0/' mytopling-enterprise.json
 ```
