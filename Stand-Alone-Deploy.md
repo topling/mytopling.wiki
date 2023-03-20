@@ -48,7 +48,7 @@ sed -i 's/"sng", "sng",/& "light_dzip", "light_dzip",/' mytopling-enterprise.jso
 
 ## （三）启动 mytopling
 ```
-# 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
+# 使用 root 用户 启动脚本
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 ```
 
