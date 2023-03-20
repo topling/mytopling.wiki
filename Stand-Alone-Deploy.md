@@ -26,7 +26,11 @@ sudo tar xzf mytopling-centos7.tar.gz -C /
 /mnt/mynfs/wal     | MyTopling Write-Ahead-Log 目录
 /mnt/mynfs/infolog | MyTopling infolog 目录
 
-如需要修改这些配置，最简单的办法是在 /mnt/mynfs 目录下创建相应名称的软连接，指向实际位置。
+如需要修改这些配置，将脚本和配置中的 /mnt/mynfs 替换成目标位置:
+```
+/mnt/mynfs/opt/mytopling-scripts/replace-dir.sh /path/to/target
+```
+该脚本只会修改数据目录和日志目录，不修改 /mnt/mynfs/opt
 
 ## 初始化数据库目录（用 root 用户）
 ```
