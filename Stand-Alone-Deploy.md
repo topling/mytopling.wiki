@@ -32,19 +32,7 @@ sudo tar xzf mytopling-centos7.tar.gz -C /
 ```
 该脚本只会修改数据目录和日志目录，不修改 /mnt/mynfs/opt
 
-## （三）初始化数据库目录（用 root 用户）
-```
-mkdir -p /mnt/mynfs/infolog/mytopling-instance-1/stdlog
-cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-1
-export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
-export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
-export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
-mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-/mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
-    --datadir=/mnt/mynfs/datadir/mytopling-instance-1
-```
-
-## （四）关闭分布式 Compact
+## （三）关闭分布式 Compact
 [mytopling-enterprise.json](https://github.com/topling/mytopling/blob/topling-8.0.28-2023-01-20-c75bf30d-public/mytopling-scripts/mytopling-enterprise.json) 位于安装目录下的 mytopling-scripts 子目录中，其中默认配置了分布式 Compact，并且所有 Level 都是压缩率优先的。
 
 要关闭分布式 Compact，运行以下命令：
@@ -56,7 +44,7 @@ sed -i 's/"dcompact_min_level": 2/&0/' mytopling-enterprise.json
 sed -i 's/"sng", "sng",/& "light_dzip", "light_dzip",/' mytopling-enterprise.json
 ```
 
-## （五）启动 mytopling
+## （四）启动 mytopling
 ```
 # 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
