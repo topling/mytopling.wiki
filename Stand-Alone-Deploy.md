@@ -32,6 +32,7 @@ sudo tar xzf mytopling-centos7.tar.gz -C /
 ```
 该脚本只会修改数据目录和日志目录，不修改 /mnt/mynfs/opt
 
+<!--
 ## （三）关闭分布式 Compact
 [mytopling-enterprise.json](https://github.com/topling/mytopling/blob/topling-8.0.28-2023-01-20-c75bf30d-public/mytopling-scripts/mytopling-enterprise.json) 位于安装目录下的 mytopling-scripts 子目录中，其中默认配置了分布式 Compact，并且所有 Level 都是压缩率优先的。
 
@@ -43,14 +44,15 @@ sed -i 's/"dcompact_min_level": 2/&0/' mytopling-enterprise.json
 ```
 sed -i 's/"sng", "sng",/& "light_dzip", "light_dzip",/' mytopling-enterprise.json
 ```
+-->
 
-## （四）启动 mytopling
+## （三）启动 mytopling
 ```
 # 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 ```
 
-## （五）超大事务问题
+## （四）超大事务问题
 MyTopling/MyRocks 的事务都是在内存中执行的，对于普通的大事务，例如几十几百 MB 的大事务，虽然不推荐，但一般也不会出问题。但是为了防止意料之外的 OOM，我们限制事务尺寸不得超过 2GB，这是个软限制，可以改大或者改小，但仍有 4GB 的硬性限制。
 
 无论如何，大事务，特别是 1GB 以上的超大事务，都应该在业务中极力避免，如果实在无法避免，可以设置变量：
