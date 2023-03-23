@@ -55,8 +55,8 @@ sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 ## （四）超大事务问题
 MyTopling/MyRocks 的事务都是在内存中执行的，对于普通的大事务，例如几十几百 MB 的大事务，虽然不推荐，但一般也不会出问题。不过为了防止意料之外的 OOM，我们限制事务尺寸不得超过 2GB，这是个软限制，可以改大或者改小，但仍有 4GB 的硬性限制。
 
-无论如何，大事务，特别是 1GB 以上的超大事务，都应该在业务中极力避免，如果实在无法避免，可以设置变量：
-```
+无论如何，大事务，特别是 1GB 以上的超大事务，都应该在业务中极力避免，如果实在无法避免，可以设置 mysql 变量：
+```mysql
 set rocksdb_commit_in_the_middle = "on";
 ```
 从而不用在内存中完成整个事务然后再提交，而是在事务执行过程中，累积够一定的数据量就提交，这是不符合 SQL 标准的，但是它解决了 MyRocks 超大事务问题，例如数据加载时 `LOAD DATA INFILE ...`，或者超大 `INSERT INTO ...`，超大 `UPDATE ...`, `DELETE ...` 可能导致的 OOM 问题。
