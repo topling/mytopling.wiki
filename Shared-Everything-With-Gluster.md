@@ -31,7 +31,7 @@ Alibaba Cloud Linux 删除了 centos-release-gluster* 安装 Gluster 需要自�
 sudo yum install centos-release-gluster9 -y
 # centos-release-gluster 引用了废弃源，因此需要替换
 sudo sed -i "s|mirrorlist=|#mirrorlist=|g" /etc/yum.repos.d/CentOS-*
-sed -i 's|#baseurl=http://mirror.centos.org/$contentdir|baseurl=http://vault.centos.org/centos|g' /etc/yum.repos.d/CentOS-*
+sudo sed -i 's|#baseurl=http://mirror.centos.org/$contentdir|baseurl=http://vault.centos.org/centos|g' /etc/yum.repos.d/CentOS-*
 # 安装 Gluster
 sudo yum install glusterfs-server glusterfs-fuse -y
 # 启动 gluster 进程
