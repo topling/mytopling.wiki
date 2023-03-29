@@ -125,9 +125,9 @@ su mysql -s /mnt/mynfs/opt/mytopling-scripts/cluster/start-mytopling-instance-1.
 启动成功后，创建同步用户。
 ```bash
 # 这里使用 sync 使用低复杂度密码，生产环境请自行修改
-/mnt/mynfs/opt/bin/mysql -e "CREATE USER IF NOT EXISTS'sync'@'%'IDENTIFIED BY'sync';"
-/mnt/mynfs/opt/bin/mysql -e "GRANT SELECT, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO'sync'@'%'"
-/mnt/mynfs/opt/bin/mysql -e "flush privileges"
+/mnt/mynfs/opt/bin/mysql -u root -e "CREATE USER IF NOT EXISTS'sync'@'%'IDENTIFIED BY'sync';"
+/mnt/mynfs/opt/bin/mysql -u root -e "GRANT SELECT, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO'sync'@'%'"
+/mnt/mynfs/opt/bin/mysql -u root -e "flush privileges"
 ```
 ## 4.3 初始化从库并启动:
 注意，在初始化从库的过程中，不要对主库进行 DDL 操作，否则主从创建可能失败。
