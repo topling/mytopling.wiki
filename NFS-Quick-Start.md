@@ -20,19 +20,34 @@ sudo yum -y install nfs-utils libnfsidmap
 ```
 /disk1 *(rw,async,no_root_squash,fsid=1)
 ```
-一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。
+一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。建议显示执行fsid，有助于减少 NFS 客户端的`stale file handle`错误。
 
-这个最简单的配置可以让您快速搭建起一个 NFS，忽略了安全性等相关主题，如有需要您可以查阅更专业的资料和文档。
-
-```bash
-systemctl start nfs-server
+接下来，增加 NFS 服务器线程数，以提高性能：
+对于 Centos8 ， 找到 `/etc/nfs.conf` 文件修改 thread 的线程数:
+```ini
+[nfsd]
+# 建议修改为 32 以上
+threads=64
 ```
+对于 CentOS7 ,可以修改 `/etc/sysconfig/nfs`文件，修改 `RPCNFSDCOUNT` 值为 32 以上。
 
+接下来，启动服务:
+```bash
+sudo systemctl enable --now nfs-server
+```
+这个最简单的配置可以让您快速搭建起一个 NFS，忽略了安全性等相关主题，如有需要您可以查阅更专业的资料和文档。
 ## 3. 在 Client 机器上挂载并访问 NFS
 首先安装必要的软件包（很可能系统中已经安装了）：
 ```bash
 sudo yum -y install nfs-utils
 ```
+增加客户端连接数:
+```bash
+sudo echo "options sunrpc tcp_slot_table_entries=8" >> /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_max_slot_table_entries=8" >>  /etc/modprobe.d/sunrpc.conf
+sudo sysctl -w sunrpc.tcp_slot_table_entries=128
+```
+
 挂载 NFS：
 ```bash
 sudo mkdir /mnt/mynfs # 创建该目录用来挂载 NFS
