@@ -29,7 +29,7 @@ sudo yum -y install nfs-utils libnfsidmap
 # 建议修改为 32 以上
 threads=64
 ```
-对于 CentOS7 ,可以修改 `/etc/sysconfig/nfs`文件，修改 `RPCNFSDCOUNT` 值为 32 以上。
+对于 某些发行版，没有 `/etc/nfs.conf` 而存在 `/etc/sysconfig/nfs`,可以修改 `/etc/sysconfig/nfs`文件，修改 `RPCNFSDCOUNT` 值为 32 以上。
 
 接下来，启动服务:
 ```bash
