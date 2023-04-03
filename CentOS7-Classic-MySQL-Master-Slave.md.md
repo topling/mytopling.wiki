@@ -48,7 +48,7 @@ sudo systemctl enable --now nfs-server
 ```bash
 sudo mkdir /mnt/mynfs
 # 如果你的磁盘不是/disk1,将disk1 换成你的nvme磁盘实际挂载位置
-# 或者直接将磁盘挂载到/mny/mynfs也可以
+# 或者直接将磁盘挂载到/mnt/mynfs也可以
 sudo bash -c "/disk1 /mnt/mynfs none defaults,bind 0 0" >> /etc/fstab
 mount -a
 ```
