@@ -52,10 +52,10 @@ sudo mkdir /mnt/mynfs
 sudo bash -c "/disk1 /mnt/mynfs none defaults,bind 0 0" >> /etc/fstab
 mount -a
 ```
-
+安装 mytopling
 ```bash
 # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
-tar xf ~/mytopling-centos7-iouring.tar.gz -C /mnt/mynfs
+tar xf mytopling-centos7-iouring.tar.gz -C /mnt/mynfs
 ```
 # 3. 初始化 dcompact
 dcompact 服务器上不需要解压 `mytopling-centos7-iouring.tar.gz`文件，直接使用 `instance-1` 服务器共享的可执行文件。
