@@ -1,0 +1,104 @@
+# 1.环境检测
+检测内核，保证内核为 5.14 以上
+```bash
+uname -a
+```
+
+建议运行 `yum remove kernel`卸载默认内核，否则每次 `yum update` 更新 `kernel` 重启后会变回自带内核
+
+在内网上配置域名解析(也可以用私有 dns)
+```
+sudo bash -c 'echo "<主库的ip> mytopling-instance-1.mytopling.in >> /etc/hosts'
+sudo bash -c 'echo "<从库ip>   mytopling-instance-2.mytopling.in >> /etc/hosts'
+sudo bash -c 'echo "<dcompact的ip>         dcompact.mytopling.in >> /etc/hosts'
+```
+
+检测 SSD 磁盘(disk1)已经开启 Trim ,即是否包含 discard
+``` 
+grep discard /etc/fstab
+```
+查看输出
+
+为三台主机关闭防火墙和 selinux
+```bash
+sudo setenforce 0
+sudo sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config
+sudo systemctl disable --now firewalld
+```
+# 2.安装运行依赖并部署
+本章(2.x)在**两台** MyTopling 主机上(主库和从库所在主机)**分别运行一遍**
+
+## 2.1 安装依赖NFS
+```bash
+sudo yum install yum-utils -y
+sudo yum config-manager --set-enabled powertools
+sudo yum install libaio liburing gflags libcurl nfs-utils libnfsidmap -y
+```
+## 2.2 开启NFS共享
+假设 `/disk1` 为格式化并挂载后的磁盘
+```bash
+mkdir -p /mnt/mynfs/datadir/mytopling-instance-1
+echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
+# 增加服务器线程数
+sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
+sudo systemctl enable --now nfs-server
+```
+# 2.3 部署 MyTopling程序
+映射共享磁盘到对应位置，和程序安装位置相同，或者自行挂载磁盘到 `/mnt/mynfs`
+
+```bash
+sudo mkdir /mnt/mynfs
+# 如果你的磁盘不是/disk1,将disk1 换成你的nvme磁盘实际挂载位置
+# 或者直接将磁盘挂载到/mny/mynfs也可以
+sudo bash -c "/disk1 /mnt/mynfs none defaults,bind 0 0" >> /etc/fstab
+mount -a
+```
+
+```bash
+cd /mnt/mynfs
+tar xf ~/mytopling-centos8.tar.gz # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
+```
+# 3. 初始化dcompact
+在 dcompact 服务器上依次执行以下指令
+```bash
+# 在计算服务器上运行如下指令
+#安装依赖
+sudo yum install yum-utils -y
+sudo yum config-manager --set-enabled powertools
+sudo yum install libaio liburing gflags libcurl nfs-utils -y
+```
+优化 NFS 客户端参数并挂载:
+```bash
+sudo echo "options sunrpc tcp_slot_table_entries=8" >> /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_max_slot_table_entries=8" >>  /etc/modprobe.d/sunrpc.conf
+sudo sysctl -w sunrpc.tcp_slot_table_entries=128
+```
+部署程序并挂载 NFS
+```bash
+sudo mkdir /mnt/mynfs/{mytopling-instance-1,mytopling-instance-2,opt} -p
+sudo bash -c 'echo "mytopling-instance-1.mytopling.in:/mnt/mynfs/datadir/mytopling-instance-1 /mnt/mynfs/datadir/mytopling-instance-1/ auto rw,nolock,noatime,nofail,_netdev 0 0" >> /etc/fstab'
+sudo bash -c 'echo "mytopling-instance-2.mytopling.in:/mnt/mynfs/datadir/mytopling-instance-2 /mnt/mynfs/datadir/mytopling-instance-2/ auto rw,nolock,noatime,nofail,_netdev 0 0" >> /etc/fstab'
+# 可执行程序文件
+sudo bash -c 'echo "mytopling-instance-1.mytopling.in:/mnt/mynfs/opt /mnt/mynfs/opt/ auto ro,nolock,noatime,nofail,_netdev 0 0" >> /etc/fstab'
+sudo mount -a
+```
+```bash
+# 启动计算进程
+sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
+```
+
+# 4.启动数据库
+所需参数已经在启动脚本中设置完毕，binlog 启动了 GITD 模式。
+
+在 mytopling-instance-1.mytopling.in 主机上执行
+```bash
+sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-1.sh
+```
+在 mytopling-instance-2.mytopling.in 主机上执行
+```bash
+sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-2.sh
+```
+直接执行 `/mnt/mynfs/opt/bin/mysql -uroot` 即可连接
+
+此时两个数据库为初始状态，需要手动配置主从，和标准 MySQL 设置模式相同。
+如果从库不再设置下游，可以在脚本中修改参数关闭 binlog。
