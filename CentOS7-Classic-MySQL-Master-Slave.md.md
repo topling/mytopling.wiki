@@ -28,12 +28,12 @@ sudo systemctl disable --now firewalld
 # 2.安装运行依赖并部署
 本章(2.x)在**两台** MyTopling 主机上(主库和从库所在主机)**分别运行一遍**
 
-## 2.1 安装依赖NFS
+## 2.1 安装依赖 NFS
 ```bash
 sudo install epel-release -y 
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
-## 2.2 开启NFS共享
+## 2.2 开启 NFS 共享
 假设 `/disk1` 为格式化并挂载后的磁盘
 ```bash
 mkdir -p /mnt/mynfs/datadir/mytopling-instance-1
@@ -42,7 +42,7 @@ echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
 ```
-# 2.3 部署 MyTopling程序
+# 2.3 部署 MyTopling 程序
 映射共享磁盘到对应位置，和程序安装位置相同，或者自行挂载磁盘到 `/mnt/mynfs`
 
 ```bash
@@ -57,7 +57,7 @@ mount -a
 cd /mnt/mynfs
 tar xf ~/mytopling-centos7_9-360-script.tar.gz # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
 ```
-# 3. 初始化dcompact
+# 3. 初始化 dcompact
 在 dcompact 服务器上依次执行以下指令
 ```bash
 # 在计算服务器上运行如下指令
@@ -85,7 +85,7 @@ sudo mount -a
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
 ```
 
-# 4.启动数据库
+# 4. 启动数据库
 所需参数已经在启动脚本中设置完毕，binlog 启动了 GITD 模式。
 
 在 mytopling-instance-1.mytopling.in 主机上执行
