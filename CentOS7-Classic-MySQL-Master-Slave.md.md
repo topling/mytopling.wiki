@@ -58,6 +58,8 @@ mount -a
 tar xf ~/mytopling-centos7-iouring.tar.gz -C /mnt/mynfs
 ```
 # 3. 初始化 dcompact
+dcompact 服务器上不需要解压 `mytopling-centos7-iouring.tar.gz`文件，直接使用 `instance-1` 服务器共享的可执行文件。
+
 在 dcompact 服务器上依次执行以下指令
 ```bash
 # 在计算服务器上运行如下指令
