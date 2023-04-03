@@ -5,7 +5,9 @@ uname -a
 ```
 
 **注 1**: 每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
+
 **注 2**: 兼容性问题：centos7 使用新内核时，在一些 CPU 上运行会出现 **Illegal instruction** 错误，使用旧内核可正常运行，但旧内核无 io uring
+
 **注 3**: 虽然 kenerl 5.1 就支持 io uring，但直到 kernel 5.12，io uring 才可摆脱 mlock；直到 kernel 5.14 才支持 MADV_POPULATE_READ
 
 1.2. 在内网上配置域名解析(也可以用私有 dns)
