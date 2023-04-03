@@ -8,7 +8,7 @@ NFS 有着悠久的历史，最早的版本发布于 1984 年，经过几十年�
 
 NFS 在很多系统中以 NAS(Network Attached Storage) 的形式提供，在公有云上，各云厂商都有相应的 NAS 产品，在 K8S 中 NFS 更是基础组件之一。
 
-本文以最短的篇幅带领您以最简单快捷的方式在 Linux(CentOS 系) 上配置并请启用 NFS，关于 NFS 更深入的话题，您可以查阅更专业的资料和文档。
+本文以最短的篇幅带领您以最简单快捷的方式在 Linux(RHEL 系) 上配置并请启用 NFS，关于 NFS 更深入的话题，您可以查阅更专业的资料和文档。
 
 ## 2. 配置并启动 NFS Server
 首先安装必要的软件包（很可能系统中已经安装了）：
@@ -23,7 +23,7 @@ sudo yum -y install nfs-utils
 一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。建议显示执行fsid，有助于减少 NFS 客户端的`stale file handle`错误。
 
 接下来，增加 NFS 服务器线程数，以提高性能：
-对于 Centos8 ， 找到 `/etc/nfs.conf` 文件修改 thread 的线程数:
+对于 Centos 7/8 ， 找到 `/etc/nfs.conf` 文件修改 thread 的线程数:
 ```ini
 [nfsd]
 # 建议修改为 32 以上
