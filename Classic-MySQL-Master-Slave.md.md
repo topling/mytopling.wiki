@@ -1,4 +1,5 @@
 # 1.环境检测
+首先请保证运行环境为 RHEL8/AlmaLinux8/RockyLinux8
 检测内核，保证内核为 5.14 以上
 ```bash
 uname -a
