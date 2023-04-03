@@ -1,20 +1,21 @@
-# 1.环境检测
+# 1. 环境检测
 检测内核，保证内核为 5.14 以上
 ```bash
 uname -a
 ```
 
-注意每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，运行机要谨慎升级
+注意每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
 
 在内网上配置域名解析(也可以用私有 dns)
 ```
-sudo bash -c 'echo "<主库的ip> mytopling-instance-1.mytopling.in >> /etc/hosts'
-sudo bash -c 'echo "<从库ip>   mytopling-instance-2.mytopling.in >> /etc/hosts'
-sudo bash -c 'echo "<dcompact的ip>         dcompact.mytopling.in >> /etc/hosts'
+sudo bash -c 'echo "<主库的ip>" mytopling-instance-1.mytopling.in >> /etc/hosts'
+sudo bash -c 'echo "<从库ip>"   mytopling-instance-2.mytopling.in >> /etc/hosts'
+sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts'
 ```
 
-检测 SSD 磁盘(disk1)已经开启 Trim ,即是否包含 discard
-``` 
+检测 SSD 磁盘(disk1)已经开启 Trim , 即是否包含 discard
+> 如果 mount 未开启 discard，SSD 和 NVMe 盘高负载写入较多数据后都会大幅降速
+```
 grep discard /etc/fstab
 ```
 查看输出
