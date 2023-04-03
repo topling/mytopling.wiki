@@ -1,6 +1,4 @@
 # 1.环境检测
-首先请保证运行环境为 RHEL8/AlmaLinux8/RockyLinux8
-
 检测内核，保证内核为 5.14 以上
 ```bash
 uname -a
@@ -32,9 +30,8 @@ sudo systemctl disable --now firewalld
 
 ## 2.1 安装依赖NFS
 ```bash
-sudo yum install yum-utils -y
-sudo yum config-manager --set-enabled powertools
-sudo yum install libaio liburing gflags libcurl nfs-utils libnfsidmap -y
+sudo install epel-release -y 
+sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 ## 2.2 开启NFS共享
 假设 `/disk1` 为格式化并挂载后的磁盘
@@ -58,16 +55,15 @@ mount -a
 
 ```bash
 cd /mnt/mynfs
-tar xf ~/mytopling-centos8.tar.gz # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
+tar xf ~/mytopling-centos7_9-360-script.tar.gz # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
 ```
 # 3. 初始化dcompact
 在 dcompact 服务器上依次执行以下指令
 ```bash
 # 在计算服务器上运行如下指令
 #安装依赖
-sudo yum install yum-utils -y
-sudo yum config-manager --set-enabled powertools
-sudo yum install libaio liburing gflags libcurl nfs-utils -y
+sudo install epel-release -y 
+sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 优化 NFS 客户端参数并挂载:
 ```bash
