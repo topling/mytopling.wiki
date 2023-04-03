@@ -13,7 +13,7 @@ NFS 在很多系统中以 NAS(Network Attached Storage) 的形式提供，在公
 ## 2. 配置并启动 NFS Server
 首先安装必要的软件包（很可能系统中已经安装了）：
 ```bash
-sudo yum -y install nfs-utils libnfsidmap
+sudo yum -y install nfs-utils
 ```
 
 假定您要把 `/disk1` 通过 NFS 开放给其它机器访问，首先，编辑修改 `/etc/exports`，在其中增加一行：
