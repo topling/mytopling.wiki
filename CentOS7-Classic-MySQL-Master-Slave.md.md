@@ -13,12 +13,11 @@ sudo bash -c 'echo "<从库ip>"   mytopling-instance-2.mytopling.in >> /etc/host
 sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts'
 ```
 
-检测 SSD 磁盘(disk1)已经开启 Trim , 即是否包含 discard
-> 如果 mount 未开启 discard，SSD 和 NVMe 盘高负载写入较多数据后都会大幅降速
+确认 SSD 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
 ```
 grep discard /etc/fstab
 ```
-查看输出
+> 如果 mount 未开启 discard，SSD/NVMe 盘的写操作会大幅降速
 
 为三台主机关闭防火墙和 selinux
 ```bash
