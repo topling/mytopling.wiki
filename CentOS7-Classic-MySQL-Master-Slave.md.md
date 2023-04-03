@@ -96,14 +96,7 @@ sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-1.sh
 ```bash
 sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-2.sh
 ```
-直接执行 `/mnt/mynfs/opt/bin/mysql -uroot` 即可连接
-
-注：找不到 mysql.sock 文件时可以尝试以下指令:
-```bash
-mnt/mynfs/opt/bin/mysql -uroot -S /var/lib/mysql/mysql.sock
-# 或者
-mnt/mynfs/opt/bin/mysql -uroot -S /tmp/mysql.sock
-```
+直接执行 `/mnt/mynfs/opt/bin/mysql -uroot -S /var/lib/mysql/mysql.sock` 即可连接
 
 此时两个数据库为初始状态，需要手动配置主从，和标准 MySQL 设置模式相同。
 如果从库不再设置下游，可以在脚本中修改参数关闭 binlog。
