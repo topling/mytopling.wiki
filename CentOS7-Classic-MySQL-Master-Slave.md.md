@@ -4,7 +4,7 @@
 uname -a
 ```
 
-建议运行 `yum remove kernel`卸载默认内核，否则每次 `yum update` 更新 `kernel` 重启后会变回自带内核
+注意每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，运行机要谨慎升级
 
 在内网上配置域名解析(也可以用私有 dns)
 ```
