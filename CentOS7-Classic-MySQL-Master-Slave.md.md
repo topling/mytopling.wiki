@@ -54,8 +54,8 @@ mount -a
 ```
 
 ```bash
-cd /mnt/mynfs
-tar xf ~/mytopling-centos7-iouring.tar.gz # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
+# 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
+tar xf ~/mytopling-centos7-iouring.tar.gz -C /mnt/mynfs
 ```
 # 3. 初始化 dcompact
 在 dcompact 服务器上依次执行以下指令
