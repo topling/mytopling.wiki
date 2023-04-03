@@ -1,25 +1,25 @@
 # 1. 环境检测
-检测内核，保证内核为 5.14 以上
+1.1. 检测内核，保证内核为 5.14 以上
 ```bash
 uname -a
 ```
 
 注意每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
 
-在内网上配置域名解析(也可以用私有 dns)
+1.2. 在内网上配置域名解析(也可以用私有 dns)
 ```
 sudo bash -c 'echo "<主库的ip>" mytopling-instance-1.mytopling.in >> /etc/hosts'
 sudo bash -c 'echo "<从库ip>"   mytopling-instance-2.mytopling.in >> /etc/hosts'
 sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts'
 ```
 
-确认 SSD 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
+1.3. 确认 SSD 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
 ```
 grep discard /etc/fstab
 ```
 > 如果 mount 未开启 discard，SSD/NVMe 盘的写操作会大幅降速
 
-为三台主机关闭防火墙和 selinux
+1.4. 为三台主机关闭防火墙和 selinux
 ```bash
 sudo setenforce 0
 sudo sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config
