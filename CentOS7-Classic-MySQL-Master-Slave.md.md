@@ -30,7 +30,7 @@ sudo systemctl disable --now firewalld
 
 ## 2.1 安装依赖 NFS
 ```bash
-sudo install epel-release -y 
+sudo yum install epel-release -y 
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 ## 2.2 开启 NFS 共享
