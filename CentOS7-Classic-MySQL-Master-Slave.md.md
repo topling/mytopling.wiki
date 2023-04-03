@@ -72,7 +72,7 @@ dcompact 服务器上不需要解压 `mytopling-centos7-iouring.tar.gz`文件，
 ```bash
 # 在计算服务器上运行如下指令
 #安装依赖
-sudo install epel-release -y 
+sudo yum install epel-release -y 
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 优化 NFS 客户端参数并挂载:
