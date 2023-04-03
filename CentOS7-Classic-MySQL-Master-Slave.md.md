@@ -73,7 +73,8 @@ sudo sysctl -w sunrpc.tcp_slot_table_entries=128
 ```
 部署程序并挂载 NFS
 ```bash
-sudo mkdir /mnt/mynfs/{mytopling-instance-1,mytopling-instance-2,opt} -p
+sudo mkdir /mnt/mynfs/opt -p
+sudo mkdir /mnt/mynfs/datadir/{mytopling-instance-1,mytopling-instance-2,opt} -p
 sudo bash -c 'echo "mytopling-instance-1.mytopling.in:/mnt/mynfs/datadir/mytopling-instance-1 /mnt/mynfs/datadir/mytopling-instance-1/ auto rw,nolock,noatime,nofail,_netdev 0 0" >> /etc/fstab'
 sudo bash -c 'echo "mytopling-instance-2.mytopling.in:/mnt/mynfs/datadir/mytopling-instance-2 /mnt/mynfs/datadir/mytopling-instance-2/ auto rw,nolock,noatime,nofail,_netdev 0 0" >> /etc/fstab'
 # 可执行程序文件
