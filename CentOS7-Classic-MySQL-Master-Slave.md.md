@@ -35,8 +35,16 @@ sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 ## 2.2 开启 NFS 共享
 假设 `/disk1` 为格式化并挂载后的磁盘
+在 `mytopling-instance-1` 上执行
 ```bash
 mkdir -p /mnt/mynfs/datadir/mytopling-instance-1
+```
+在 `mytopling-instance-2` 上执行
+```bash
+mkdir -p /mnt/mynfs/datadir/mytopling-instance-2
+```
+两台主机分别执行:
+```bash
 echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 # 增加服务器线程数
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
