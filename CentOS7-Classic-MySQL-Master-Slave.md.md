@@ -17,7 +17,7 @@ sudo bash -c 'echo "<从库ip>"   mytopling-instance-2.mytopling.in >> /etc/host
 sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts'
 ```
 
-1.3. 确认 SSD 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
+1.3. 确认 SSD/NVMe 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
 ```
 grep discard /etc/fstab
 ```
