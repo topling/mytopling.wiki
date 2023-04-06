@@ -70,7 +70,7 @@ mount -a
 tar xf mytopling-centos7-sandybridge.tar.gz -C /mnt/mynfs
 ```
 # 3. 初始化 dcompact
-dcompact 服务器上不需要解压 `mytopling-centos7-sandybridge.tar.gz`文件，直接使用 `instance-1` 服务器共享的可执行文件。
+dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服务器共享的可执行文件。
 
 在 dcompact 服务器上依次执行以下指令
 ```bash
