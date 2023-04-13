@@ -1,7 +1,7 @@
 ### [English version](https://github.com/topling/mytopling-wiki-en/wiki/Shared-Everything-With-Gluster)
 
 本文档演示了使用 Gluster 创建三副本镜像卷，并在这个卷上创建一个 MyTopling Shared Storage 实例。
-本章可以作为 [私有化部署](Home) 的补充。
+本章可以作为 [私有化部署](./Home.md) 的补充。
 
 # 1. 运行环境
 本文档的演示环境使用 RedHat 系的 AlmaLinux 8.6 实机操作，兼容 Rocky Linux 8 。
