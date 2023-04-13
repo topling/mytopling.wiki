@@ -11,7 +11,7 @@
 Alibaba Cloud Linux 删除了 centos-release-gluster* 安装 Gluster 需要自行配置软件源。
 
 # 2. 安装 Gluster
-本节可以作为 [私有化部署](Home.md) 环境的前置。完成本节操作后，可以提供一个挂载到 /nfs/mynfs 的共享盘。
+本节可以作为 [私有化部署](Home) 环境的前置。完成本节操作后，可以提供一个挂载到 /nfs/mynfs 的共享盘。
 ## 2.1 准备硬件环境
 * 四台安装了 AlmaLinux 8 的主机，内网互通，推荐万兆以上以太网互联
 * 其中三台 (mytopling-instance-[1-3]) 拥有一块挂载到 /nvme1 的固态硬盘，硬盘格式化为 xfs
