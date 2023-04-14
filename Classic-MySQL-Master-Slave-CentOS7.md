@@ -1,8 +1,26 @@
-# 1. 环境检测
-1.1. 检测内核，保证内核为 5.14 以上
+
+本文档为无法升级系统的企业版用户部署运行于 CentOS7 系统上的集群版 MyTopling ，带有 Dcompact 服务器。
+
+无需 Compact 的单机版见 [此文档](Stand-Alone-Deploy-CentOS7)
+
+在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
+
+## 1. 环境检测
+### 1.1. 检测内核，保证内核为 5.14 以上
 ```bash
 uname -a
 ```
+如果低于5.14，可以使用如下指令升级:
+```bash
+sudo yum install elrepo-release -y
+# 注意安装完内核后修改默认内核并重启
+sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml
+```
+或者在不方便使用 `elrepo-release` 升级时，可以我们分流的5.14内核:
+```bash
+sudo yum -y install https://topling-tools.oss-cn-qingdao.aliyuncs.com/kernel-ml-5.14.15-1.el7.elrepo.x86_64.rpm
+```
+
 
 **注 1**: 每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
 
@@ -10,34 +28,34 @@ uname -a
 
 **注 3**: 虽然 kenerl 5.1 就支持 io uring，但直到 kernel 5.12，io uring 才可摆脱 mlock；直到 kernel 5.14 才支持 MADV_POPULATE_READ
 
-1.2. 在内网上配置域名解析(也可以用私有 dns)
+### 1.2. 在内网上配置域名解析(也可以用私有 dns)
 ```
 sudo bash -c 'echo "<主库的ip>" mytopling-instance-1.mytopling.in >> /etc/hosts'
 sudo bash -c 'echo "<从库ip>"   mytopling-instance-2.mytopling.in >> /etc/hosts'
 sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts'
 ```
 
-1.3. 确认 SSD/NVMe 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
+### 1.3. 确认 SSD/NVMe 磁盘(disk1)已经开启 Trim(mount 的 discard 选项)
 ```
 grep discard /etc/fstab
 ```
 > 如果 mount 未开启 discard，SSD/NVMe 盘的写操作会大幅降速
 
-1.4. 为三台主机关闭防火墙和 selinux
+### 1.4. 为三台主机关闭防火墙和 selinux
 ```bash
 sudo setenforce 0
 sudo sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config
 sudo systemctl disable --now firewalld
 ```
-# 2.安装运行依赖并部署
+## 2.安装运行依赖并部署
 本章(2.x)在**两台** MyTopling 主机上(主库和从库所在主机)**分别运行一遍**
 
-## 2.1 安装依赖 NFS
+### 2.1 安装依赖 NFS
 ```bash
 sudo yum install epel-release -y 
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
-## 2.2 开启 NFS 共享
+### 2.2 开启 NFS 共享
 假设 `/disk1` 为格式化并挂载后的磁盘
 在 `mytopling-instance-1` 上执行
 ```bash
@@ -54,7 +72,7 @@ echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
 ```
-# 2.3 部署 MyTopling 程序
+### 2.3 部署 MyTopling 程序
 映射共享磁盘到对应位置，和程序安装位置相同，或者自行挂载磁盘到 `/mnt/mynfs`
 
 ```bash
@@ -67,9 +85,9 @@ mount -a
 安装 mytopling
 ```bash
 # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
-tar xf mytopling-centos7-sandybridge.tar.gz -C /mnt/mynfs
+tar xf mytopling-centos7-haswell.tar.gz -C /mnt/mynfs
 ```
-# 3. 初始化 dcompact
+## 3. 初始化 dcompact
 dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服务器共享的可执行文件。
 
 在 dcompact 服务器上依次执行以下指令
@@ -97,19 +115,19 @@ sudo mount -a
 ```
 ```bash
 # 启动计算进程
-sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/start-dcompact.sh
 ```
 
-# 4. 启动数据库
+## 4. 启动数据库
 所需参数已经在启动脚本中设置完毕，binlog 启动了 GITD 模式。
 
 在 mytopling-instance-1.mytopling.in 主机上执行
 ```bash
-sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-1.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
 ```
 在 mytopling-instance-2.mytopling.in 主机上执行
 ```bash
-sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld-instance-2.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
 ```
 直接执行 `/mnt/mynfs/opt/bin/mysql -uroot -S /var/lib/mysql/mysql.sock` 即可连接
 

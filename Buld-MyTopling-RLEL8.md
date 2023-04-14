@@ -1,6 +1,6 @@
 ### [English version](https://github.com/topling/mytopling-wiki-en/wiki)
 
-本文档旨在帮助用户在完成一个 MyTopling 的私有化部署。用户需要自行解决 github 连接不稳定的网络问题以及共享存储（通常是 NFS）的部署和挂载（[[NFS 快速入门 | NFS Quick Start]]）。
+本文档演示了如何在 RHEL8 系列的操作系统上自行编译MyTopling，用户需要自行解决 github 连接不稳定的网络问题。
 
 # 1. 编译环境
 本文档的演示环境使用 RedHat 系的 AlmaLinux 8.6 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
@@ -16,9 +16,21 @@
 /mnt/mynfs/wal     | MyTopling Write-Ahead-Log 目录
 /mnt/mynfs/infolog | MyTopling infolog 目录
 
-**注意：** 本文档假定您按照以上的建议目录结构进行安装部署。如果需要修改这些目录，务必将所有引用这些目录的地方一起修改，包括本文档中的所有脚本片段以及 `mytopling-scripts` 目录中的所有文件中引用这些目录的地方。
+**注意：** 本文档假定您按照以上的建议目录结构进行安装部署。如果需要修改这些目录，务必将所有引用这些目录的地方一起修改，包括本文档中的所有脚本片段以及 `mytopling-deploy` 目录中的所有文件中引用这些目录的地方。
 
 # 2. 在编译机上 clone 代码并编译
+
+为了节省用户的时间，我们准备了一键编译脚本，辅助用户编译 MyTopling，可以使用以下命令编译并打包 MyTopling:
+```bash
+git clone https://github.com/topling/mytopling-deploy.git --depth 1
+sudo UPDATE_KERNEL_HEADERS=1 bash mytopling-deploy/build/one-key-build-on-rhel8.sh
+```
+编译完成后，可以使用如下指令打包：
+```bash
+tar cf mytopling-rhel8-haswell.tar.gz -C /mny/mynfs/ opt
+```
+
+
 编译主机建议使用 32 核心及以上的配置，此配置下，编译安装时间约 20 分钟。
 
 请您自行解决 github 不可访问的问题（例如通过可靠的代理服务器或使用云厂商海外区域的云服务器）。
@@ -62,9 +74,14 @@ cd build-rls
 make -j`nproc`
 sudo make install
 # 复制配置文件（现在您位于 build-rls 目录）
-sudo cp -r ../mytopling-scripts /mnt/mynfs/opt
+sudo git clone https://github.com/topling/mytopling-deploy.git /mnt/mynfs/opt/mytopling --depth 1
+```
+编译完成后，可以使用如下指令打包：
+```bash
+tar cf mytopling-rhel8-haswell.tar.gz -C /mny/mynfs/ opt
 ```
 
+<!--
 # 3. 部署与运行
 
 在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享存储 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
@@ -97,27 +114,6 @@ sudo yum install libaio liburing gflags libcurl
 
 如果您有 topling-rocks github 私有仓库的权限，您编译出来的 ToplingDB 动态库会包含企业版插件模块，从而以下操作步骤中以及 start-mysqld.sh 脚本中的 mytopling-community.json，您可以将其替换为 mytopling-enterprise.json，以启用企业版插件模块。
 
-```bash
-# 创建日志目录
-sudo mkdir -p /mnt/mynfs/infolog/mytopling-instance-1/stdlog
-sudo cp /mnt/mynfs/opt/mytopling-scripts/{index.html,style.css} /mnt/mynfs/infolog/mytopling-instance-1
-# 创建 MySQL 用户
-sudo groupadd -g 27 mysql
-sudo useradd mysql -u 27 -g 27 --no-create-home -s /sbin/nologin
-chown mysql:mysql -R /mnt/mynfs/infolog
-```
-
-### 3.2.2 初始化 MyTopling 数据库
-```bash
-export LD_LIBRARY_PATH=/mnt/mynfs/opt/lib
-export ROCKSDB_KICK_OUT_OPTIONS_FILE=1
-export TOPLING_SIDEPLUGIN_CONF=/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json
-mkdir -p /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1
-/mnt/mynfs/opt/bin/mysqld --initialize-insecure --skip-grant-tables \
-    --datadir=/mnt/mynfs/datadir/mytopling-instance-1
-chown mysql:mysql -R /mnt/mynfs/{datadir,log-bin,wal}/mytopling-instance-1 # must
-```
 
 ### 3.2.3 启动 MyTopling 数据库服务进程
 **注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
@@ -149,7 +145,7 @@ su mysql -s /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
 # 连接 MyTopling，在 MyTopling 数据库服务器上，本地连接
 /mnt/mynfs/opt/bin/mysql
 ```
-
+-->
 # 4. 其他信息
 ## 4.1 关于主从同步
 MyTopling 支持 **Shared Storage** 架构的集群方案，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，参考[配置基于Gluster的主从](Shared-Everything-With-Gluster)。本示例中 start-mysqld.sh 中的启动参数 `--binlog-ddl-only=ON` 就是用于这个目的，表示该结点作为主库时，产生的 binlog 只包含 ddl 操作，基于共享存储的从库只需要保持跟主库相同的数据字典即可，底层的 ToplingDB 存储引擎会与主库保持数据一致性。这样的从库可以秒级拉起新结点，并立刻开始服务只读查询。
