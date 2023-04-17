@@ -1,6 +1,8 @@
 
 本文档为无法升级系统的企业版用户部署运行于 CentOS7 系统上的集群版 MyTopling ，带有 Dcompact 服务器。
 
+编译 CentOS7 的 MyTopling 二进制包比较复杂，暂不提供文档，请企业版用户联系客服获取预编译包 `mytopling-centos7-haswell.tar.gz`。
+
 无需 Compact 的单机版见 [此文档](Stand-Alone-Deploy-CentOS7)
 
 在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
@@ -71,7 +73,15 @@ echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 # 增加服务器线程数
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
+sudo systemctl restart nfs-server
 ```
+
+注意： NFS 在使用新内核的 CentOS7 上似乎有问题，表现为执行 mount 时卡住，建议每次重启系统后执行:
+```bash
+sudo systemctl restart nfs-server
+```
+可能会解决这个问题
+
 ### 2.3 部署 MyTopling 程序
 映射共享磁盘到对应位置，和程序安装位置相同，或者自行挂载磁盘到 `/mnt/mynfs`
 

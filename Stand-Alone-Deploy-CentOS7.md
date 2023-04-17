@@ -1,6 +1,8 @@
 
 本文档为无法升级系统的企业版用户部署运行于 CentOS7 系统上的单机版 MyTopling。
 
+编译 CentOS7 的 MyTopling 二进制包比较复杂，暂不提供文档，请企业版用户联系客服获取预编译包 `mytopling-centos7-haswell.tar.gz`。
+
 支持分布式 Compact 的集群版见 [此文档](CentOS7-Classic-MySQL-Master-Slave-Enterprise)
 
 在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
