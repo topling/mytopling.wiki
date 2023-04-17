@@ -67,7 +67,7 @@ mkdir -p /mnt/mynfs/datadir/mytopling-instance-2
 ```bash
 echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 # 增加服务器线程数
-sudo sed -i  's/#[nfsd]/[nfsd]/g' /etc/nfs.conf
+sudo sed -i  's|#\[nfsd\]|\[nfsd\]|g' /etc/nfs.conf
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
 ```
