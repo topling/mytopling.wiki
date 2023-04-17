@@ -27,7 +27,7 @@ sudo UPDATE_KERNEL_HEADERS=1 bash mytopling-deploy/build/one-key-build-on-rhel8.
 ```
 编译完成后，可以使用如下指令打包：
 ```bash
-tar cf mytopling-rhel8-haswell.tar.gz -C /mny/mynfs/ opt
+tar cf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/ opt
 ```
 
 
@@ -78,7 +78,7 @@ sudo git clone https://github.com/topling/mytopling-deploy.git /mnt/mynfs/opt/my
 ```
 编译完成后，可以使用如下指令打包：
 ```bash
-tar cf mytopling-rhel8-haswell.tar.gz -C /mny/mynfs/ opt
+tar cf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/ opt
 ```
 
 <!--
