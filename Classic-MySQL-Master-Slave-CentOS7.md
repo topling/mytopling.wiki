@@ -141,7 +141,7 @@ sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication
 ```
 在 mytopling-instance-2.mytopling.in 主机上执行
 ```bash
-sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-2.sh
 ```
 直接执行 `/mnt/mynfs/opt/bin/mysql -uroot -S /var/lib/mysql/mysql.sock` 即可连接
 
