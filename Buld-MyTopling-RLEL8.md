@@ -37,6 +37,17 @@ tar cf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/ opt
 
 ## 2.1 安装依赖
 
+检测新版本内核头文件是否安装 (version≥5.14):
+```bash
+rpm -qa kernel-* | grep headers | grep -E "headers-(5\.([4-9]|[1-9][0-9]+)|[6-9]\.)"
+```
+如果有输出表示已经安装，否则可以安装高版本内核头文件保证输出的二进制支持 io uring:
+```bash
+sudo yum install elrepo-release -y;
+sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml-headers --allowerasing
+```
+安装编译依赖:
+
 ``` bash
 sudo yum config-manager --set-enabled powertools # 有些 linux 发行版不需要此行
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
