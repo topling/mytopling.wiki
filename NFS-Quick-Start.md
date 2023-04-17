@@ -25,6 +25,7 @@ sudo yum -y install nfs-utils
 接下来，增加 NFS 服务器线程数，以提高性能：
 对于 Centos 7/8 ， 找到 `/etc/nfs.conf` 文件修改 thread 的线程数:
 ```ini
+# 这一行可能被注释掉了，二者要一起修改
 [nfsd]
 # 建议修改为 32 以上
 threads=64
