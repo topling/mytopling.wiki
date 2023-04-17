@@ -17,7 +17,14 @@ sudo yum install elrepo-release -y
 # 注意安装完内核后修改默认内核并重启
 sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml
 ```
-
+修改默认启动内核的指令:
+```bash
+# 查看已安装内核列表
+grubby --info=ALL | grep -E "^kernel|^index" 
+# 按照上一条打印的列表修改默认内核，最新安装的内核一般为0
+grubby --set-default-index=<新的内核index>
+reboot
+```
 
 ### 1.2. 在内网上配置域名解析(也可以用私有 dns)
 ```

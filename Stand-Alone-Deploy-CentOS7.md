@@ -21,6 +21,15 @@ sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml
 ```bash
 sudo yum -y install https://topling-tools.oss-cn-qingdao.aliyuncs.com/kernel-ml-5.14.15-1.el7.elrepo.x86_64.rpm
 ```
+修改默认启动内核的指令:
+```bash
+# 查看已安装内核列表
+grubby --info=ALL | grep -E "^kernel|^index" 
+# 按照上一条打印的列表修改默认内核，最新安装的内核一般为0
+grubby --set-default-index=<新的内核index>
+reboot
+```
+
 
 **注 1**: 每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
 

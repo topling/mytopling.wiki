@@ -23,6 +23,14 @@ sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml
 sudo yum -y install https://topling-tools.oss-cn-qingdao.aliyuncs.com/kernel-ml-5.14.15-1.el7.elrepo.x86_64.rpm
 ```
 
+修改默认启动内核的指令:
+```bash
+# 查看已安装内核列表
+grubby --info=ALL | grep -E "^kernel|^index" 
+# 按照上一条打印的列表修改默认内核，最新安装的内核一般为0
+grubby --set-default-index=<新的内核index>
+reboot
+```
 
 **注 1**: 每次 `yum update` 更新 `kernel` 重启后会可能变回自带内核，服务器要谨慎升级
 
@@ -73,14 +81,7 @@ echo "/mnt/mynfs *(rw,async,no_root_squash,fsid=1)" >> /etc/exports
 # 增加服务器线程数
 sudo sed -i  's/# threads=8/threads=64/g' /etc/nfs.conf
 sudo systemctl enable --now nfs-server
-sudo systemctl restart nfs-server
 ```
-
-注意： NFS 在使用新内核的 CentOS7 上似乎有问题，表现为执行 mount 时卡住，建议每次重启系统后执行:
-```bash
-sudo systemctl restart nfs-server
-```
-可能会解决这个问题
 
 ### 2.3 部署 MyTopling 程序
 映射共享磁盘到对应位置，和程序安装位置相同，或者自行挂载磁盘到 `/mnt/mynfs`
