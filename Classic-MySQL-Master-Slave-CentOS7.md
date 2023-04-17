@@ -99,8 +99,8 @@ sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 优化 NFS 客户端参数并挂载:
 ```bash
-sudo echo "options sunrpc tcp_slot_table_entries=8" >> /etc/modprobe.d/sunrpc.conf
-sudo echo "options sunrpc tcp_max_slot_table_entries=8" >>  /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_slot_table_entries=128" >> /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_max_slot_table_entries=128" >>  /etc/modprobe.d/sunrpc.conf
 sudo sysctl -w sunrpc.tcp_slot_table_entries=128
 ```
 部署程序并挂载 NFS

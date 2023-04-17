@@ -20,7 +20,7 @@ sudo yum -y install nfs-utils
 ```
 /disk1 *(rw,async,no_root_squash,fsid=1)
 ```
-一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。建议显示执行fsid，有助于减少 NFS 客户端的`stale file handle`错误。
+一般情况下 fsid 是可选的，但是如果要开放的目录是 /dev/shm，就必须指定 fsid。建议显式指定fsid，有助于减少 NFS 客户端的`stale file handle`错误。
 
 接下来，增加 NFS 服务器线程数，以提高性能：
 对于 Centos 7/8 ， 找到 `/etc/nfs.conf` 文件修改 thread 的线程数:
@@ -43,8 +43,8 @@ sudo yum -y install nfs-utils
 ```
 增加客户端连接数:
 ```bash
-sudo echo "options sunrpc tcp_slot_table_entries=8" >> /etc/modprobe.d/sunrpc.conf
-sudo echo "options sunrpc tcp_max_slot_table_entries=8" >>  /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_slot_table_entries=128" >> /etc/modprobe.d/sunrpc.conf
+sudo echo "options sunrpc tcp_max_slot_table_entries=128" >>  /etc/modprobe.d/sunrpc.conf
 sudo sysctl -w sunrpc.tcp_slot_table_entries=128
 ```
 
