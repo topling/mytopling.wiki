@@ -1,19 +1,20 @@
 
-本文档为部署 CentOS8 系统上的单机版 MyTopling 的流程。
+本文档为部署 RHEL8 系列统上的单机版 MyTopling 的流程。
+
+本文档的演示环境使用 RedHat 系的 AlmaLinux 8 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
 
 按照[此文档](Buld-MyTopling-RLEL8) 编译出来的 RHEL8 版本二进制包使用于此文档。
 
 欲使用 CentOS7 版本的 MyTopling 可以参见[此文档](Stand-Alone-Deploy-CentOS7)。
 
 
-编译 CentOS7 的 MyTopling 二进制包比较复杂，暂不提供文档，请企业版用户联系客服获取预编译包 `mytopling-centos8-haswell.tar.gz`。
-
 支持分布式 Compact 的集群版见 [此文档](CentOS7-Classic-MySQL-Master-Slave-Enterprise)
 
 在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
 ## （一）前置依赖
 ```bash
-sudo yum install epel-release -y;
+sudo yum install yum-utils -y
+sudo yum config-manager --set-enabled powertools
 sudo yum install libaio gflags libcurl liburing
 ```
 
@@ -22,10 +23,6 @@ sudo yum install libaio gflags libcurl liburing
 sudo yum install elrepo-release -y
 # 注意安装完内核后修改默认内核并重启
 sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml
-```
-或者在不方便使用 `elrepo-release` 升级时，可以我们分流的5.14内核:
-```bash
-sudo yum -y install https://topling-tools.oss-cn-qingdao.aliyuncs.com/kernel-ml-5.14.15-1.el7.elrepo.x86_64.rpm
 ```
 修改默认启动内核的指令:
 ```bash
@@ -47,7 +44,7 @@ MyTopling 也可以单机运行，不使用共享存储模型，也不使用分�
 
 解压预编译的 tar 包：
 ```bash
-sudo tar xf mytopling-centos8-haswell.tar.gz -C /mnt/mynfs
+sudo tar xf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs
 ```
 该命令将 mytopling 安装到 /mnt/mynfs/opt，这只是一个目录而已，并非表示 mount 的新文件系统，其中 mynfs 也只是一个名字，并非必须是 nfs 文件系统。
 

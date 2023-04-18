@@ -49,7 +49,8 @@ sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml-hea
 安装编译依赖:
 
 ``` bash
-sudo yum config-manager --set-enabled powertools # 有些 linux 发行版不需要此行
+sudo yum install yum-utils -y
+sudo yum config-manager --set-enabled powertools
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
     rpcgen bison libudev-devel

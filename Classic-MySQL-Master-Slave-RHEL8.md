@@ -50,7 +50,8 @@ sudo systemctl disable --now firewalld
 
 ### 2.1 安装依赖 NFS
 ```bash
-sudo yum install epel-release -y 
+sudo yum install yum-utils -y
+sudo yum config-manager --set-enabled powertools
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 ### 2.2 开启 NFS 共享
@@ -84,7 +85,7 @@ mount -a
 安装 mytopling
 ```bash
 # 运行完之后 /mnt/mynfs/opt/ 下应该是 MyTopling 的程序文件
-tar xf mytopling-centos8-haswell.tar.gz -C /mnt/mynfs
+tar xf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs
 ```
 ## 3. 初始化 dcompact
 dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服务器共享的可执行文件。
@@ -93,7 +94,7 @@ dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服
 ```bash
 # 在计算服务器上运行如下指令
 #安装依赖
-sudo yum install epel-release -y 
+sudo yum install yum-utils -y
 sudo yum install libaio gflags libcurl nfs-utils -y
 ```
 优化 NFS 客户端参数并挂载:

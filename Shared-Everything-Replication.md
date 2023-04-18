@@ -46,6 +46,7 @@ reboot
 接下来安装运行依赖
 ```bash
 # 在每台服务器上运行如下指令安装依赖
+sudo yum install yum-utils -y
 sudo yum config-manager --set-enabled powertools
 sudo yum install libaio liburing gflags libcurl
 ```
