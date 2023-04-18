@@ -13,6 +13,7 @@
 在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
 ## （一）前置依赖
 ```bash
+sudo yum install epel-release -y;
 sudo yum install libaio gflags libcurl liburing
 ```
 
