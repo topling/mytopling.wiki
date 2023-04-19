@@ -14,6 +14,7 @@
 ## （一）前置依赖
 ```bash
 sudo yum install yum-utils -y
+# 对应 powertools, RHEL8 需要自行安装相应仓库以安装 gflags
 sudo yum config-manager --set-enabled powertools
 sudo yum install libaio gflags libcurl liburing
 ```

@@ -50,9 +50,10 @@ sudo systemctl disable --now firewalld
 
 ### 2.1 安装依赖 NFS
 ```bash
+# 对应 powertools, RHEL8 需要自行安装相应仓库以安装 gflags
 sudo yum install yum-utils -y
 sudo yum config-manager --set-enabled powertools
-sudo yum install libaio gflags libcurl nfs-utils -y
+sudo yum install libaio gflags libcurl nfs-utils liburing -y
 ```
 ### 2.2 开启 NFS 共享
 假设 `/disk1` 为格式化并挂载后的磁盘
@@ -95,7 +96,8 @@ dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服
 # 在计算服务器上运行如下指令
 #安装依赖
 sudo yum install yum-utils -y
-sudo yum install libaio gflags libcurl nfs-utils -y
+sudo yum config-manager --set-enabled powertools
+sudo yum install libaio gflags libcurl nfs-utils liburing -y
 ```
 优化 NFS 客户端参数并挂载:
 ```bash
@@ -127,7 +129,7 @@ sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication
 ```
 在 mytopling-instance-2.mytopling.in 主机上执行
 ```bash
-sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Classic-MySQL-Master-Slave-Replication-Dcompact/enterprise/start-mysqld-instance-2.sh
 ```
 直接执行 `/mnt/mynfs/opt/bin/mysql -uroot -S /var/lib/mysql/mysql.sock` 即可连接
 

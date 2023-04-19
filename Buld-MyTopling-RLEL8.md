@@ -50,6 +50,7 @@ sudo yum -y --disablerepo="*" --enablerepo="elrepo-kernel" install kernel-ml-hea
 
 ``` bash
 sudo yum install yum-utils -y
+# 对应 powertools, RHEL8 需要自行安装相应仓库以安装 gflags
 sudo yum config-manager --set-enabled powertools
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \

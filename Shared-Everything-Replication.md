@@ -45,6 +45,7 @@ reboot
 
 接下来安装运行依赖
 ```bash
+# 对应 powertools, RHEL8 需要自行安装相应仓库以安装 gflags
 # 在每台服务器上运行如下指令安装依赖
 sudo yum install yum-utils -y
 sudo yum config-manager --set-enabled powertools
@@ -65,7 +66,7 @@ sudo bash -c 'echo "<dcompact的ip>"         dcompact.mytopling.in >> /etc/hosts
 ```bash
 NFS_IP="<修改为NFS 服务器的IP>"
 NFS_EXPORT_POINT="/mnt/mynfs" # 根据 NFS服务器的配置进行修改
-FSTAB_LINE="$NFS_IP:NFS_EXPORT_POINT /mnt/mynfs auto rw,nolock,noatime,nofail,_netdev 0 0"
+FSTAB_LINE="$NFS_IP:$NFS_EXPORT_POINT /mnt/mynfs auto rw,nolock,noatime,nofail,_netdev 0 0"
 sudo bash -c "echo $FSTAB_LINE >> /etc/fstab"
 sudo mount -a
 ```
@@ -73,30 +74,30 @@ sudo mount -a
 ## 2.部署 MyTopling 安装包
 直接在挂载了NFS的某一台服务器上解压一次即可，安装包生成方式参见 [编译MyTopling](Buld-MyTopling-RLEL8)
 ```bash
-sudo tar cf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/
+sudo tar xf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/
 ```
 ## 3.启动服务
 启动 Dcompact 服务器
 ```bash
 # 在 dcompact实例上执行:
-sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/start-dcompact.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/start-dcompact.sh
 ```
 启动主库,在主库服务器上执行:
 ```bash
-sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/community/start-mysqld-instance-1.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/community/start-mysqld-instance-1.sh
 # 企业用户使用:
-# sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
+# sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/enterprise/start-mysqld-instance-1.sh
 # 创建同步用户，仅第一次启动时需要
-sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/cerate-sync-user.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/cerate-sync-user.sh
 ```
 
 启动并初始化从库,在从库上执行:
 ```bash
-sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/community/start-mysqld-instance-2.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/community/start-mysqld-instance-2.sh
 # 企业用户使用:
-# sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/enterprise/start-mysqld-instance-2.sh
+# sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/enterprise/start-mysqld-instance-2.sh
 # 同步从库，仅首次创建后需要
-sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/init-instance-2.sh
+sudo bash /mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/init-instance-2.sh
 ```
 
 ## 4.StandAlone的主库配置
@@ -104,9 +105,9 @@ sudo bash /mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/ini
 如果不想使用分布式 Compact ，可以用以下方法关闭:
 在json中删除 `CFOptions.default.compaction_executor_factory`项:
 ```bash
-json="/mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/community/side-plugin-1.sh"
+json="/mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/community/side-plugin-1.sh"
 # 企业用户请修改为:
-# json="/mnt/mynfs/mytopling-depoly/Shared-Everything-Replication-Dcompact/enterprise/side-plugin-1.sh"
+# json="/mnt/mynfs/opt/mytopling-deploy/Shared-Everything-Replication-Dcompact/enterprise/side-plugin-1.sh"
 sudo bash sed -i '/compaction_executor_factory/d' $json
 ```
 修改后再启动 MyTopling 为单机版，不需要 Compact 服务器。
