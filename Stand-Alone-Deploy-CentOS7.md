@@ -43,7 +43,7 @@ MyTopling 也可以单机运行，不使用共享存储模型，也不使用分�
 
 解压下载的 tar 包：
 ```bash
-sudo tar xf mytopling-centos7-haswell.tar.gz -C /mnt/mynfs
+sudo tar xf mytopling-centos7-haswell.tar.gz -C /mnt/mynfs/opt
 ```
 该命令将 mytopling 安装到 /mnt/mynfs/opt，这只是一个目录而已，并非表示 mount 的新文件系统，其中 mynfs 也只是一个名字，并非必须是 nfs 文件系统。
 
