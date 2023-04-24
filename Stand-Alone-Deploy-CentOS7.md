@@ -12,6 +12,7 @@
 ## （一）前置依赖
 ```bash
 sudo yum install libaio gflags libcurl
+sudo yum install -y snappy zlib bzip2 lz4
 ```
 
 如果低于5.14，可以使用如下指令升级:

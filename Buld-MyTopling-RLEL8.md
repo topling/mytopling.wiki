@@ -53,6 +53,7 @@ sudo yum install yum-utils -y
 # 对应 powertools, RHEL8 需要自行安装相应仓库以安装 gflags
 sudo yum config-manager --set-enabled powertools
 sudo yum install -y liburing-devel git gcc-c++ gflags-devel libcurl-devel \
+    snappy-devel zlib-devel bzip2-devel lz4-devel \
     libaio-devel cmake nfs-utils openssl-devel ncurses-devel libtirpc-devel \
     rpcgen bison libudev-devel
 ```

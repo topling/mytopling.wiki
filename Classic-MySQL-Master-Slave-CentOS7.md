@@ -65,7 +65,8 @@ sudo systemctl disable --now firewalld
 ### 2.1 安装依赖 NFS
 ```bash
 sudo yum install epel-release -y 
-sudo yum install libaio gflags libcurl nfs-utils -y
+sudo yum install -y libaio gflags libcurl nfs-utils
+sudo yum install -y snappy zlib bzip2 lz4
 ```
 ### 2.2 开启 NFS 共享
 假设 `/disk1` 为格式化并挂载后的磁盘
@@ -109,7 +110,8 @@ dcompact 服务器上不需要解压安装文件，直接使用 `instance-1` 服
 # 在计算服务器上运行如下指令
 #安装依赖
 sudo yum install epel-release -y 
-sudo yum install libaio gflags libcurl nfs-utils -y
+sudo yum install -y libaio gflags libcurl nfs-utils
+sudo yum install -y snappy zlib bzip2 lz4
 ```
 优化 NFS 客户端参数并挂载:
 ```bash
