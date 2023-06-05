@@ -72,7 +72,7 @@ sudo mount -a
 ```
 
 ## 2.部署 MyTopling 安装包
-直接在挂载了NFS的某一台服务器上解压一次即可，安装包生成方式参见 [编译MyTopling](Buld-MyTopling-RLEL8)
+直接在挂载了NFS的某一台服务器上解压一次即可，安装包生成方式参见 [编译MyTopling](Build-MyTopling-RHEL8)
 ```bash
 sudo tar xf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/opt
 ```

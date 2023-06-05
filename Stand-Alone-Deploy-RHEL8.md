@@ -3,7 +3,7 @@
 
 本文档的演示环境使用 RedHat 系的 AlmaLinux 8 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
 
-按照[此文档](Buld-MyTopling-RLEL8) 编译出来的 RHEL8 版本二进制包使用于此文档。
+按照[此文档](Build-MyTopling-RHEL8) 编译出来的 RHEL8 版本二进制包使用于此文档。
 
 欲使用 CentOS7 版本的 MyTopling 可以参见[此文档](Stand-Alone-Deploy-CentOS7)。
 

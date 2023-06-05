@@ -189,7 +189,7 @@ sudo bash -c "echo '/disk1 /mnt/mynfs none defaults,bind 0 0'" >> /etc/fstab
 mount -a
 ```
 
-`mytopling-rhel8-haswell.tar.gz` 文件,社区版可[自行编译](./Buld-MyTopling-RLEL8)
+`mytopling-rhel8-haswell.tar.gz` 文件,社区版可[自行编译](./Build-MyTopling-RHEL8)
 
 企业版请联系客服获取。
 安装 mytopling：

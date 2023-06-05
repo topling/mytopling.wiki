@@ -2,7 +2,7 @@
 
 本文档演示如何基于预编译的 MyTopling 部署经典 MySQL 主从服务器。
 
-企业版用户可以联系客服获取预编译包，社区版用户可以参照 [编译文档](Buld-MyTopling-RLEL8) 自行编译。
+企业版用户可以联系客服获取预编译包，社区版用户可以参照 [编译文档](Build-MyTopling-RHEL8) 自行编译。
 
 本文档的演示环境使用 RedHat 系的 AlmaLinux 8.6 实机操作，兼容 Alibaba Cloud Linux 3 以及 Rocky Linux 8 。
 

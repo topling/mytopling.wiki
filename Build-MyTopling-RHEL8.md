@@ -95,79 +95,14 @@ sudo git clone https://github.com/topling/mytopling-deploy.git /mnt/mynfs/opt/my
 tar czf mytopling-rhel8-haswell.tar.gz -C /mnt/mynfs/opt .
 ```
 
-<!--
-# 3. 部署与运行
-
-在前面的操作流程中，MyTopling 与 ToplingDB 均部署安装在共享存储 `/mnt/mynfs` 上，因此不需要在集群上的每台机器上分别安装
-
-## 3.1 在 dcompact 服务器上启动 dcompact_worker 进程
-dcompact 指 **分布式 Compact**，本节简述最基本的用法，详情可参考 [dcompact 文档](https://github.com/topling/topling-dcompact/blob/main/README-zh_CN.md)， MySQL 传统基于 binlog 复制的主从，和 MyTopling 自身基于共享存储的主从，均可使用 dcompact。
-
-**注意**：本节描述的指令在 dcompact 服务器上执行
-
-```bash
-# 在计算服务器上运行如下指令
-#安装依赖
-sudo yum config-manager --set-enabled powertools
-sudo yum install libaio liburing gflags libcurl
-# 启动计算进程
-sudo bash /mnt/mynfs/opt/mytopling-scripts/start-dcompact.sh
-```
-
-## 3.2 在数据库服务器 mytopling-instance-1 上
-**注意，本小节在数据库服务器上执行**，因为 dcompact 服务器 由多个数据库服务器共享，所以使用 instance name 来区分不同的数据库服务器（本例中是 mytopling-instance-1）
-
-目前假设集群中的每台主机都挂载了共享目录 `/mnt/mynfs` 并且拥有正确的读写权限
-
-```bash
-sudo yum config-manager --set-enabled powertools
-sudo yum install libaio liburing gflags libcurl
-```
-
-### 3.2.1 创建程序运行用户并部署本地私有文件 (如日志文件目录)
-
-如果您有 topling-rocks github 私有仓库的权限，您编译出来的 ToplingDB 动态库会包含企业版插件模块，从而以下操作步骤中以及 start-mysqld.sh 脚本中的 mytopling-community.json，您可以将其替换为 mytopling-enterprise.json，以启用企业版插件模块。
-
-
-### 3.2.3 启动 MyTopling 数据库服务进程
-**注意** 先修改 `/mnt/mynfs/opt/mytopling-scripts/mytopling-community.json`
-中的 `http_workers` 为你的 分布式 Compact 服务器 的地址，否则不会激活 分布式 Compact
-
-将 http_workers 修改为你的 分布式 Compact 服务器 的地址：
- ```json
-"http_workers": [
-    "// 这里修改为 dcompact 服务器的地址",
-    "http://10.0.0.1:8000"
-],
- ```
-上面修改完之后, 启动 MyTopling 数据库服务进程:
-```bash
-# 使用 root 用户 启动脚本并自动切换到 mysql 启动 MyTopling 进程
-sudo bash /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
-```
-
-或者不想使用 root 执行脚本, 需要显式指定 mysql 用户
-
-```bash
-sudo ulimit -n 100000
-chmod +x /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
-su mysql -s /mnt/mynfs/opt/mytopling-scripts/start-mysqld.sh
-```
-
-### 使用 mysql 客户端连接 MyTopling
-```bash
-# 连接 MyTopling，在 MyTopling 数据库服务器上，本地连接
-/mnt/mynfs/opt/bin/mysql
-```
--->
-# 4. 其他信息
-## 4.1 关于主从同步
+# 3. 其他信息
+## 3.1 关于主从同步
 MyTopling 支持 **Shared Storage** 架构的集群方案，此时所有 DB 结点共享同一份数据，避免了 MySQL 经典主从同步中的 binlog 复制，参考[配置基于Gluster的主从](Shared-Everything-With-Gluster)。本示例中 start-mysqld.sh 中的启动参数 `--binlog-ddl-only=ON` 就是用于这个目的，表示该结点作为主库时，产生的 binlog 只包含 ddl 操作，基于共享存储的从库只需要保持跟主库相同的数据字典即可，底层的 ToplingDB 存储引擎会与主库保持数据一致性。这样的从库可以秒级拉起新结点，并立刻开始服务只读查询。
 
 * 修改启动脚本中的 GTID mode 相关选项以及 server-id 后, MyTopling 可以直接作为从库，和经典 MySQL 主从同步表现相同
 * 如果让 MyTopling 作为主库, 标准 MySQL 作为从库，需要删除启动选项中的 `--binlog-ddl-only=ON`。注意：修改此选项会导致 binlog 体积增加，增加后的 binlog 大小将和经典 MySQL 的 binlog 大小相同。
 
-## 4.2 计算集群的弹性伸缩
+## 3.2 计算集群的弹性伸缩
 dcompact 集群支持计算节点的弹性伸缩和 NAS 的动态挂载，但是需要配置 nginx 转发服务器并修改相关选项，相应文档编写中
 * Prometheus + Grafana 相关指标监控
   * MyTopling 提供了 ToplingDB 引擎级的 Prometheus 监控接口，用户可以 [自行配置监控](https://github.com/topling/rockside/wiki)

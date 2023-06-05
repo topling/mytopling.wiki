@@ -1,7 +1,7 @@
 
 本文档为无法升级系统的企业版用户部署运行于 CentOS7 系统上的集群版 MyTopling ，带有 Dcompact 服务器。
 
-**注意** 按照[此文档](Buld-MyTopling-RLEL8) 编译出来的 RHEL8 版本二进制包无法在 CentOS7 上运行。
+**注意** 按照[此文档](Build-MyTopling-RHEL8) 编译出来的 RHEL8 版本二进制包无法在 CentOS7 上运行。
 
 编译 CentOS7 的 MyTopling 二进制包比较复杂，暂不提供文档，请企业版用户联系客服获取预编译包 `mytopling-centos7-haswell.tar.gz`。
 
