@@ -12,7 +12,7 @@
 <instance-1的ip> mytopling-instance-1.mytopling.in
 <instance-2的ip> mytopling-instance-2.mytopling.in
 ```
-实际的 k8s 节点数量可以超过2,这里只使用了两个节点目的是为了保证 dcompact 请求指令多活。
+实际的 k8s 节点数量可以超过 2。这里使用了两个节点接受请求，这是保证集群的 compact 请求消息接受器多活的最少数量。
 只要node1 和 node2 之一在线，dcompact的请求就会轮流发送到每个节点上活跃的 dcompact 容器。
 
 
