@@ -8,7 +8,7 @@
 欲使用 CentOS7 版本的 MyTopling 可以参见[此文档](Stand-Alone-Deploy-CentOS7)。
 
 
-支持分布式 Compact 的集群版见 [此文档](CentOS7-Classic-MySQL-Master-Slave-Enterprise)
+支持分布式 Compact 的集群版见 [此文档](Classic-MySQL-Master-Slave-RHEL8)
 
 在有条件的情况下，推荐使用 Almalinux8/RockyLinux8 等新版操作系统。
 ## （一）前置依赖
