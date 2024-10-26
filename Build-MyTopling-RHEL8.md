@@ -77,6 +77,7 @@ sudo make install-shared PREFIX=/mnt/mynfs/opt
 
 `git clone` 后，toplingdb 目录和 mytopling 目录应为同级目录。
 ``` bash
+sudo yum install perl-File-Copy*
 git clone https://github.com/topling/mytopling.git --depth 1
 cd mytopling
 git submodule update --init --recursive
