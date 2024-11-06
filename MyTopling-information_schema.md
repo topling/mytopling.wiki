@@ -13,10 +13,10 @@ TAG 是 MVCC 元数据，在 SST 文件内部独立分离存储，单独计算�
 #### 2.1 查看索引信息
 ```mysql
 # index 压缩后的总尺寸，不包含全局字典
-select sum(INDEX_BLOCK_SIZE + TAG_SIZE) as index_zip_size from ROCKSDB_SST_PROPS;
+select sum(INDEX_BLOCK_SIZE + TAG_SIZE) as zip_index_size from ROCKSDB_SST_PROPS;
 
 # index 压缩后的总尺寸，包含全局字典
-select sum(INDEX_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE) as index_zip_size from ROCKSDB_SST_PROPS;
+select sum(INDEX_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE) as zip_index_size from ROCKSDB_SST_PROPS;
 
 # index 原始数据的总尺寸
 select sum(RAW_KEY_SIZE) as index_raw_size from ROCKSDB_SST_PROPS;
