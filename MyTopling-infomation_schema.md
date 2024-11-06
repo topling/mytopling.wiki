@@ -1,3 +1,5 @@
+## 概要
+infomation_schema 中存储了 MyTopling 的元数据。
 
 ### 统计所有表的总尺寸
 全局字典(gdic)需要全部加载进内存，从这个意义上，全局字典更象 index。
