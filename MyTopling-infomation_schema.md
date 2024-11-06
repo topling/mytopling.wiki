@@ -55,10 +55,10 @@ select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + GDIC_SIZE) as zip_size from ROCK
 select sum(RAW_KEY_SIZE + RAW_VALUE_SIZE) as raw_size from ROCKSDB_SST_PROPS;
 
 # 数据总的压缩率（压缩前/压缩后）
-select sum(RAW_KEY_SIZE + RAW_VALUE_SIZE)/sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE) as data_zip_xxx from ROCKSDB_SST_PROPS;
+select sum(RAW_KEY_SIZE + RAW_VALUE_SIZE)/sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE) as zip_xxx from ROCKSDB_SST_PROPS;
 
 # 数据总的压缩率（压缩后/压缩前）
-select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE)/sum(RAW_KEY_SIZE + RAW_VALUE_SIZE) as index_zip_ratio from ROCKSDB_SST_PROPS;
+select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE)/sum(RAW_KEY_SIZE + RAW_VALUE_SIZE) as zip_ratio from ROCKSDB_SST_PROPS;
 ```
 
 ### （三）特定表或索引的信息
