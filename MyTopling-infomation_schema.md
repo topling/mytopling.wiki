@@ -43,7 +43,7 @@ select sum(RAW_VALUE_SIZE) as raw_data_size from ROCKSDB_SST_PROPS;
 select sum(RAW_VALUE_SIZE)/sum(DATA_BLOCK_SIZE + GDIC_SIZE) as data_zip_xxx from ROCKSDB_SST_PROPS;
 
 # 数据总的压缩率（压缩后/压缩前）
-select sum(DATA_BLOCK_SIZE + GDIC_SIZE)/sum(RAW_VALUE_SIZE) as index_zip_ratio from ROCKSDB_SST_PROPS;
+select sum(DATA_BLOCK_SIZE + GDIC_SIZE)/sum(RAW_VALUE_SIZE) as data_zip_ratio from ROCKSDB_SST_PROPS;
 ```
 
 #### 2.3 索引和数据相加
