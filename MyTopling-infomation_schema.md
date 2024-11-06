@@ -1,7 +1,7 @@
-## 概要
+## （一）概要
 infomation_schema 中存储了 MyTopling 的元数据。
 
-### 统计所有表的总尺寸
+### （二）统计所有表的总尺寸
 全局字典(gdic)需要全部加载进内存，从这个意义上，全局字典更象 index。
 
 全局字典(gdic)又属于数据而非索引，从这个意义上，全局字典又非 index。
@@ -10,7 +10,7 @@ infomation_schema 中存储了 MyTopling 的元数据。
 
 TAG 是 MVCC 元数据，属于索引，在 SST 文件内部独立分离存储，单独计算，应当归入索引。
 
-#### 查看索引信息
+#### 2.1 查看索引信息
 ```mysql
 # index 压缩后的总尺寸，不包含全局字典
 select sum(INDEX_BLOCK_SIZE + TAG_SIZE) as index_size from ROCKSDB_SST_PROPS;
@@ -28,7 +28,7 @@ select sum(RAW_KEY_SIZE)/sum(INDEX_BLOCK_SIZE + TAG_SIZE) as index_zip_xxx from 
 select sum(INDEX_BLOCK_SIZE + TAG_SIZE)/sum(RAW_KEY_SIZE) as index_zip_ratio from ROCKSDB_SST_PROPS;
 
 ```
-#### 查看数据
+#### 2.2 查看数据
 ```mysql
 # 数据压缩后的总尺寸，不包含全局字典
 select sum(DATA_BLOCK_SIZE) as zip_data_size from ROCKSDB_SST_PROPS;
@@ -46,7 +46,7 @@ select sum(RAW_VALUE_SIZE)/sum(DATA_BLOCK_SIZE + GDIC_SIZE) as data_zip_xxx from
 select sum(DATA_BLOCK_SIZE + GDIC_SIZE)/sum(RAW_VALUE_SIZE) as index_zip_ratio from ROCKSDB_SST_PROPS;
 ```
 
-### 索引和数据相加
+#### 2.3 索引和数据相加
 ```mysql
 # 数据和索引压缩后的总尺寸，包含全局字典
 select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + GDIC_SIZE) as zip_size from ROCKSDB_SST_PROPS;
@@ -61,7 +61,7 @@ select sum(RAW_KEY_SIZE + RAW_VALUE_SIZE)/sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE
 select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE)/sum(RAW_KEY_SIZE + RAW_VALUE_SIZE) as index_zip_ratio from ROCKSDB_SST_PROPS;
 ```
 
-### 特定表或索引的信息
+### （三）特定表或索引的信息
 ```mysql
 # 要获得更完整的信息，需要：
 # 连接 ROCKSDB_DDL, ROCKSDB_INDEX_FILE_MAP, ROCKSDB_SST_PROPS
@@ -83,3 +83,5 @@ join ROCKSDB_SST_PROPS
 
 where TABLE_NAME = "bmsql_oorder"; -- 仅查看该表，包含该表的二级索引
 ```
+
+可以结合（二）统计特定表的索引与数据尺寸。
