@@ -49,7 +49,7 @@ select sum(DATA_BLOCK_SIZE + GDIC_SIZE)/sum(RAW_VALUE_SIZE) as data_zip_ratio fr
 #### 2.3 索引和数据相加
 ```mysql
 # 数据和索引压缩后的总尺寸，包含全局字典
-select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + GDIC_SIZE) as zip_size from ROCKSDB_SST_PROPS;
+select sum(INDEX_BLOCK_SIZE + DATA_BLOCK_SIZE + TAG_SIZE + GDIC_SIZE) as zip_size from ROCKSDB_SST_PROPS;
 
 # 数据和索引解压后的总尺寸
 select sum(RAW_KEY_SIZE + RAW_VALUE_SIZE) as raw_size from ROCKSDB_SST_PROPS;
